@@ -7,18 +7,30 @@ public class Timer : MonoBehaviour
     private float timer;
     private bool timesUp = false;
     private bool timerStopped = false;
+    private Coroutine countdownCoroutine;
     public TMP_Text timerUI;
 
     public void StartTimer(int setTime)
     {
+        if (countdownCoroutine != null)
+        {
+            StopCoroutine(countdownCoroutine);
+        }
+
         timer = setTime;
+        timesUp = false;
+        timerStopped = false;
         timerUI.text = timer.ToString();
-        StartCoroutine(Countdown());
+        countdownCoroutine = StartCoroutine(Countdown());
     }
 
     public void StopTimer()
     {
-        StopAllCoroutines();
+        if (countdownCoroutine != null)
+        {
+            StopCoroutine(countdownCoroutine);
+            countdownCoroutine = null;
+        }
         timerStopped = true;
     }
 
@@ -32,6 +44,7 @@ public class Timer : MonoBehaviour
             timerUI.text = timer.ToString();
             //Debug.Log("Time left: " + ((int)timer));
         }
+        countdownCoroutine = null;
         Debug.Log("Time is up.");
         timesUp = true;
     }

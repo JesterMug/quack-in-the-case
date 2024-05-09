@@ -15,6 +15,7 @@ public class Obstacles : MonoBehaviour
     public List<GameObject> obs;
     //reference to the current obstacle
     private GameObject currentObs;
+    private Coroutine moveCoroutine;
 
     // Start is called before the first frame update
     void Start()
@@ -29,6 +30,16 @@ public class Obstacles : MonoBehaviour
     }
 
     private void Spawner(){
+        if (obs == null || obs.Count == 0 || leftObsPos == null || rightObsPos == null)
+        {
+            return;
+        }
+
+        if (moveCoroutine != null)
+        {
+            StopCoroutine(moveCoroutine);
+        }
+
         //random bool (true or false)=(left or right)
         if(Random.Range(0.0f, 1.0f)>0.5){
             left = true;
@@ -44,18 +55,23 @@ public class Obstacles : MonoBehaviour
         }else{
             currentObs.transform.position = rightObsPos.transform.position;
         }
-            StartCoroutine(Move());
+        currentObs.SetActive(true);
+        moveCoroutine = StartCoroutine(Move());
     }
 
     IEnumerator Move(){
-        //if the obstacle is higher than the y level -10, then move it down then repeate this functin after one frame
-        if(currentObs.transform.position.y > -10){
-            currentObs.transform.position += Vector3.down * speed * Time.deltaTime;
-            yield return 0;
-                StartCoroutine(Move());
-        } else {
-            //if the obstacle reaches y level -10 then repeat this script
-            Spawner();
+        if (currentObs == null)
+        {
+            yield break;
         }
+
+        //if the obstacle is higher than the y level -10, then move it down each frame
+        while(currentObs.transform.position.y > -10){
+            currentObs.transform.position += Vector3.down * speed * Time.deltaTime;
+            yield return null;
+        }
+
+        //if the obstacle reaches y level -10 then repeat this script
+        Spawner();
     }
 }

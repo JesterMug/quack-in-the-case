@@ -11,6 +11,11 @@ public class ObstacleScript : MonoBehaviour
 
     private void MoveObstacle()
     {
+        if (obstacleGenerator == null)
+        {
+            return;
+        }
+
         transform.Translate(Vector2.left * obstacleGenerator.ObstacleSpeed() * Time.deltaTime);
     }
 

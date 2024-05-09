@@ -14,16 +14,24 @@ public class CrosshairHandler : MonoBehaviour
     public GameObject enemyCar;
     public GameObject instruction;
     public GameObject god;
+    private Timer timer;
+    private LevelManager levelManager;
+    private bool shotFired = false;
 
     private void Start()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
+        if (god != null)
+        {
+            timer = god.GetComponent<Timer>();
+            levelManager = god.GetComponent<LevelManager>();
+        }
         StartCoroutine(Pulse());
     }
 
     private void Update()
     {
-        if (god.GetComponent<Timer>().TimerStatus())
+        if (timer != null && timer.TimerStatus())
         {
             if (instruction != null)
             {
@@ -64,6 +72,11 @@ public class CrosshairHandler : MonoBehaviour
 
     private void OnMouseUp()
     {
+        if (shotFired)
+        {
+            return;
+        }
+        shotFired = true;
         AudioManager.Instance.PlaySFX("GunShot");
         Color disappear = GetComponent<SpriteRenderer>().color;
         disappear.a = 0;
@@ -80,14 +93,20 @@ public class CrosshairHandler : MonoBehaviour
         {
             if (hit.collider.CompareTag("Tyres"))
             {
-                god.GetComponent<LevelManager>().CarCollided();
+                if (levelManager != null)
+                {
+                    levelManager.CarCollided();
+                }
                 Debug.Log("Collision with Tyres detected.");
             }
         }
         else
         {
             Debug.Log("Collision unsuccessful with Tyres.");
-            god.GetComponent<LevelManager>().FailAnimation();
+            if (levelManager != null)
+            {
+                levelManager.FailAnimation();
+            }
         }
     }
 

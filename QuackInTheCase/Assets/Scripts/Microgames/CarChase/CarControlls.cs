@@ -18,67 +18,94 @@ public class CarControlls : MonoBehaviour
 
     public GameObject Explosion;
     private bool playedSound;
+    private Coroutine laneChangeCoroutine;
+    private AudioSource laneChangeAudio;
+    private GameManager gameManager;
 
     // Start is called before the first frame update
     void Start()
     {
         hitOb = false;
-        Explosion.SetActive(false);
+        if (Explosion != null)
+        {
+            Explosion.SetActive(false);
+        }
+        laneChangeAudio = gameObject.GetComponent<AudioSource>();
+        if (god != null)
+        {
+            gameManager = god.GetComponent<GameManager>();
+        }
     }
 
     // Update is called once per frame
     void Update()
     {
+        bool canControl = !hitOb && (gameManager == null || !gameManager.IsPaused());
+
         //left arrow key
-        if (Input.GetKeyDown("left") || Input.GetKeyDown("a") && !god.GetComponent<GameManager>().IsPaused() & !hitOb){
+        if (canControl && (Input.GetKeyDown(KeyCode.LeftArrow) || Input.GetKeyDown(KeyCode.A))){
             //print("left arrow");
             playedSound = false;
-            StartCoroutine(Left());
+            StartLaneChange(Left());
         }
         //right arrow key
-        if (Input.GetKeyDown("right") || Input.GetKeyDown("d") && !god.GetComponent<GameManager>().IsPaused() & !hitOb){
+        if (canControl && (Input.GetKeyDown(KeyCode.RightArrow) || Input.GetKeyDown(KeyCode.D))){
             //print("right arrow");
             playedSound = false;
-            StartCoroutine(Right());
+            StartLaneChange(Right());
         }
+    }
+
+    private void StartLaneChange(IEnumerator laneRoutine)
+    {
+        if (laneChangeCoroutine != null)
+        {
+            StopCoroutine(laneChangeCoroutine);
+        }
+
+        laneChangeCoroutine = StartCoroutine(laneRoutine);
     }
 
     IEnumerator Left(){
         //check if they are in the right lane
         if(!leftLane){
             if(!playedSound){
-            gameObject.GetComponent<AudioSource>().Play();
+            if (laneChangeAudio != null)
+            {
+                laneChangeAudio.Play();
+            }
             playedSound = true;
             }
-            //move car closer to left lane
-            transform.position = Vector3.MoveTowards(transform.position, leftLanePos.transform.position, speed * Time.deltaTime);
-            //if car is not in the left lane then wait one frame and start this function again
-            if(transform.position.x > leftLanePos.transform.position.x){
-                yield return 0;
-                StartCoroutine(Left());
-            }else{
-                leftLane = true;
+            while (transform.position.x > leftLanePos.transform.position.x)
+            {
+                //move car closer to left lane
+                transform.position = Vector3.MoveTowards(transform.position, leftLanePos.transform.position, speed * Time.deltaTime);
+                yield return null;
             }
+            leftLane = true;
         }
+        laneChangeCoroutine = null;
     }
 
     IEnumerator Right(){
         //check if they are in the left lane
         if(leftLane){
             if(!playedSound){
-            gameObject.GetComponent<AudioSource>().Play();
+            if (laneChangeAudio != null)
+            {
+                laneChangeAudio.Play();
+            }
             playedSound = true;
             }
-            //move car closer to right lane
-            transform.position = Vector3.MoveTowards(transform.position, rightLanePos.transform.position, speed * Time.deltaTime);
-            //if car is not in the right lane then wait one frame and start this function again
-            if(transform.position.x < rightLanePos.transform.position.x){
-                yield return 0;
-                StartCoroutine(Right());
-            }else{
-                leftLane = false;
+            while (transform.position.x < rightLanePos.transform.position.x)
+            {
+                //move car closer to right lane
+                transform.position = Vector3.MoveTowards(transform.position, rightLanePos.transform.position, speed * Time.deltaTime);
+                yield return null;
             }
+            leftLane = false;
         }
+        laneChangeCoroutine = null;
     }
 
     void OnTriggerEnter2D(Collider2D collision){
@@ -86,7 +113,15 @@ public class CarControlls : MonoBehaviour
         if(collision.gameObject.tag == "Obstacle"){
             //Debug.Log("hit");
             hitOb = true;
-            Explosion.SetActive(true);
+            if (laneChangeCoroutine != null)
+            {
+                StopCoroutine(laneChangeCoroutine);
+                laneChangeCoroutine = null;
+            }
+            if (Explosion != null)
+            {
+                Explosion.SetActive(true);
+            }
             gameObject.GetComponent<SpriteRenderer>().enabled = false;
         }
     }

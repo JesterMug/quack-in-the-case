@@ -5,11 +5,25 @@ public class LevelManager : MonoBehaviour
     private bool gameOver = false;
     public GameObject enemyCar;
     private bool failureAnimationCompleted = false;
+    private bool failAnimationStarted = false;
+    private Timer timerComponent;
+    private EnemyCarMovement enemyCarComponent;
+    private GameManager gameManager;
 
     // Start is called before the first frame update
     void Start()
     {
-        GetComponent<Timer>().StartTimer(5);
+        timerComponent = GetComponent<Timer>();
+        gameManager = GetComponent<GameManager>();
+        if (enemyCar != null)
+        {
+            enemyCarComponent = enemyCar.GetComponent<EnemyCarMovement>();
+        }
+
+        if (timerComponent != null)
+        {
+            timerComponent.StartTimer(5);
+        }
     }
 
     // Update is called once per frame
@@ -23,20 +37,18 @@ public class LevelManager : MonoBehaviour
 
     void CheckGameStatus()
     {
-        Timer timerComponent = GetComponent<Timer>();
-        EnemyCarMovement enemyCarComponent = enemyCar.GetComponent<EnemyCarMovement>();
-
-        if (timerComponent.TimerStopped() || timerComponent.TimerStatus())
+        if (timerComponent == null || enemyCarComponent == null)
         {
-            if (!enemyCarComponent.FailAnimationStatus())
+            return;
+        }
+
+        if (timerComponent.TimerStatus())
+        {
+            if (!failAnimationStarted && !enemyCarComponent.FailAnimationStatus())
             {
                 FailAnimation();
             }
-            else if (enemyCarComponent.WinAnimationStatus())
-            {
-                WinAnimation();
-            }
-            else if (enemyCarComponent.FailAnimationCompleted())
+            if (enemyCarComponent.FailAnimationCompleted())
             {
                 failureAnimationCompleted = true;
             }
@@ -51,27 +63,47 @@ public class LevelManager : MonoBehaviour
     void ShowFailScreen()
     {
         gameOver = true;
-        GetComponent<GameManager>().LoseGame();
+        if (gameManager != null)
+        {
+            gameManager.LoseGame();
+        }
     }
 
     public void CarCollided()
     {
-        GetComponent<Timer>().StopTimer();
-        GetComponent<GameManager>().WinGame();
+        gameOver = true;
+        if (timerComponent != null)
+        {
+            timerComponent.StopTimer();
+        }
+        if (gameManager != null)
+        {
+            gameManager.WinGame();
+        }
     }
 
     public void FailAnimation()
     {
-        if (!GetComponent<Timer>().TimerStatus())
+        failAnimationStarted = true;
+        if (timerComponent != null && !timerComponent.TimerStatus())
         {
-            GetComponent<Timer>().StopTimer();
+            timerComponent.StopTimer();
         }
-        enemyCar.GetComponent<EnemyCarMovement>().ShotMissed();
+        if (enemyCarComponent != null)
+        {
+            enemyCarComponent.ShotMissed();
+        }
     }
 
     public void WinAnimation()
     {
-        GetComponent<Timer>().StopTimer();
-        enemyCar.GetComponent<EnemyCarMovement>().HitCar();
+        if (timerComponent != null)
+        {
+            timerComponent.StopTimer();
+        }
+        if (enemyCarComponent != null)
+        {
+            enemyCarComponent.HitCar();
+        }
     }
 }

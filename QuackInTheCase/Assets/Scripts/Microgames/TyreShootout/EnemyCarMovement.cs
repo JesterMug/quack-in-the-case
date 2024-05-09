@@ -23,7 +23,10 @@ public class EnemyCarMovement : MonoBehaviour
     {
         moveRight = Random.value > 0.5f;
         SetRandomStartPosition();
-        smoke.SetActive(false);
+        if (smoke != null)
+        {
+            smoke.SetActive(false);
+        }
     }
 
     private void Start()
@@ -89,7 +92,10 @@ public class EnemyCarMovement : MonoBehaviour
 
     private void CarSmoke()
     {
-        smoke.SetActive(true);
+        if (smoke != null)
+        {
+            smoke.SetActive(true);
+        }
     }
 
     public bool FailAnimationStatus()

@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using System.Text.RegularExpressions;
 
 public class GameManager : MonoBehaviour, IDataPersistence
 {
@@ -35,6 +36,11 @@ public class GameManager : MonoBehaviour, IDataPersistence
         {
             Debug.Log("Menu Screen music activated.");
             AudioManager.Instance.PlayMusic("MenuMusic");
+        }
+
+        if (dataPersistentManager == null)
+        {
+            dataPersistentManager = GameObject.Find("DataPersistenceManager");
         }
     }
 
@@ -86,15 +92,32 @@ public class GameManager : MonoBehaviour, IDataPersistence
 
     public void LevelWonRewards()
     {
-        dataPersistentManager.GetComponent<DataPersistenceManager>().LoadGame();
+        if (dataPersistentManager == null)
+        {
+            Debug.LogWarning("DataPersistenceManager not found. Skipping level rewards save.");
+            return;
+        }
+
+        DataPersistenceManager persistence = dataPersistentManager.GetComponent<DataPersistenceManager>();
+        if (persistence == null)
+        {
+            Debug.LogWarning("DataPersistenceManager component missing. Skipping level rewards save.");
+            return;
+        }
+
+        persistence.LoadGame();
 
         string sceneName = SceneManager.GetActiveScene().name;
+        Match numberMatch = Regex.Match(sceneName, @"(\d+)$");
+        if (!numberMatch.Success)
+        {
+            Debug.LogWarning("Could not determine completed level from scene name: " + sceneName);
+            return;
+        }
 
-        char lastCharacter = sceneName[sceneName.Length - 1];
-
-        Debug.Log("Current level completed: " + lastCharacter);
-
-        currentlyUnlockedFirstEpisodeGame = int.Parse(lastCharacter.ToString()) + 1;
+        int completedLevel = int.Parse(numberMatch.Groups[1].Value);
+        Debug.Log("Current level completed: " + completedLevel);
+        currentlyUnlockedFirstEpisodeGame = completedLevel + 1;
 
         if (currentlyUnlockedFirstEpisodeGame == 6)
         {
@@ -103,7 +126,7 @@ public class GameManager : MonoBehaviour, IDataPersistence
 
         Debug.Log("Level unlocked = " + currentlyUnlockedFirstEpisodeGame);
 
-        dataPersistentManager.GetComponent<DataPersistenceManager>().SaveGame();
+        persistence.SaveGame();
     }
 
     public void cutsceneOver()
@@ -114,7 +137,7 @@ public class GameManager : MonoBehaviour, IDataPersistence
         {
             case "E1C2-1":
                 currentlyUnlockedFirstEpisodeCutscene = 1;
-                return;
+                break;
             case "E1C2-2":
                 currentlyUnlockedFirstEpisodeCutscene = 2;
                 break;
@@ -256,7 +279,10 @@ public class GameManager : MonoBehaviour, IDataPersistence
 
     public void ButtonClick()
     {
-        clickSoundEffect.Play();
+        if (clickSoundEffect != null)
+        {
+            clickSoundEffect.Play();
+        }
     }
 
     private void StopBGMusic()

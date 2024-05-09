@@ -8,17 +8,25 @@ public class FCLevelManager : MonoBehaviour
     public GameObject obstacleGenerator;
     private Timer timer;
     private GameManager gameManager;
+    private PlayerRunController playerController;
 
     private void Awake()
     {
         //Simplifies the getcomponent into one word in order to make the code more readable.
         timer = GetComponent<Timer>();
         gameManager = GetComponent<GameManager>();
+        if (player != null)
+        {
+            playerController = player.GetComponent<PlayerRunController>();
+        }
     }
 
     private void Start()
     {
-        timer.StartTimer(15);
+        if (timer != null)
+        {
+            timer.StartTimer(15);
+        }
     }
 
     private void Update()
@@ -31,11 +39,16 @@ public class FCLevelManager : MonoBehaviour
 
     private void CheckGameStatus()
     {
+        if (timer == null || playerController == null)
+        {
+            return;
+        }
+
         if (timer.TimerStatus())
         {
             EndLevel(true);
         }
-        else if (player.GetComponent<PlayerRunController>().HitStatus())
+        else if (playerController.HitStatus())
         {
             EndLevel(false);
         }
@@ -46,7 +59,14 @@ public class FCLevelManager : MonoBehaviour
         gameOver = true;
         if (isWin)
         {
-            gameManager.WinGame();
+            if (timer != null)
+            {
+                timer.StopTimer();
+            }
+            if (gameManager != null)
+            {
+                gameManager.WinGame();
+            }
         }
         else
         {
@@ -56,14 +76,19 @@ public class FCLevelManager : MonoBehaviour
 
     private IEnumerator Delay()
     {
-        float winDelay = 1f;
         Time.timeScale = 0.1f;
-        AudioManager.Instance.PlaySFX("BarrelHit");
-        while (winDelay > 0)
+        if (AudioManager.Instance != null)
         {
-            yield return new WaitForSeconds(0.1f);
-            winDelay -= 1f;
+            AudioManager.Instance.PlaySFX("BarrelHit");
         }
-        gameManager.LoseGame();
+        yield return new WaitForSecondsRealtime(0.5f);
+        if (timer != null)
+        {
+            timer.StopTimer();
+        }
+        if (gameManager != null)
+        {
+            gameManager.LoseGame();
+        }
     }
 }

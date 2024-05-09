@@ -13,13 +13,22 @@ public class ObstacleGenerator : MonoBehaviour
 
     public void GenerateRandomObstacles()
     {
+        if (obstacles == null || obstacles.Length == 0)
+        {
+            return;
+        }
+
         int obstacleIndex = Random.Range(0, obstacles.Length);
 
         Vector3 spawnPosition = GetSpawnPosition(obstacleIndex);
 
         GameObject obstaclePrefab = Instantiate(obstacles[obstacleIndex], spawnPosition, Quaternion.identity);
 
-        obstaclePrefab.GetComponent<ObstacleScript>().obstacleGenerator = this;
+        ObstacleScript obstacleScript = obstaclePrefab.GetComponent<ObstacleScript>();
+        if (obstacleScript != null)
+        {
+            obstacleScript.obstacleGenerator = this;
+        }
     }
 
     private Vector3 GetSpawnPosition(int obstacleIndex)

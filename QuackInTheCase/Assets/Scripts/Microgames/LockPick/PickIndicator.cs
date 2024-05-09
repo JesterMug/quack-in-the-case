@@ -9,6 +9,7 @@ public class PickIndicator : MonoBehaviour
     public GameObject rightEdge;
     private bool canMove;
     private int currentColour;
+    private Coroutine moveCoroutine;
 
     // Start is called before the first frame update
     void Start()
@@ -16,7 +17,7 @@ public class PickIndicator : MonoBehaviour
         transform.position = leftEdge.transform.position;
         target = rightEdge.transform.position;
         canMove = true;
-        StartCoroutine(Move(false));
+        moveCoroutine = StartCoroutine(Move(false));
     }
 
     // Update is called once per frame
@@ -26,18 +27,20 @@ public class PickIndicator : MonoBehaviour
     }
 
     IEnumerator Move(bool left){
-        transform.position = Vector3.MoveTowards (transform.position, target, 8f * Time.deltaTime); //default speed = 8, testing speed = 2
-        if (transform.position.x == target.x && !left){
-            target = leftEdge.transform.position;
-            left = true;
-        }else if (transform.position.x == target.x && left){
-            target = rightEdge.transform.position;
-            left = false;
+        while (canMove){
+            transform.position = Vector3.MoveTowards (transform.position, target, 8f * Time.deltaTime); //default speed = 8, testing speed = 2
+            if (Mathf.Abs(transform.position.x - target.x) < 0.01f && !left){
+                transform.position = new Vector3(target.x, transform.position.y, transform.position.z);
+                target = leftEdge.transform.position;
+                left = true;
+            }else if (Mathf.Abs(transform.position.x - target.x) < 0.01f && left){
+                transform.position = new Vector3(target.x, transform.position.y, transform.position.z);
+                target = rightEdge.transform.position;
+                left = false;
+            }
+            yield return null;
         }
-        if (canMove){
-            yield return 0;
-            StartCoroutine(Move(left));
-        }
+        moveCoroutine = null;
     }
 
     void OnTriggerEnter2D(Collider2D collision)

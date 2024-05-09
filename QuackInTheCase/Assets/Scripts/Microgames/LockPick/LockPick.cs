@@ -17,6 +17,8 @@ public class LockPick : MonoBehaviour
     public AudioSource pickAudio;
     public AudioSource snapAudio;
     private Color particleColor;
+    private GameManager gameManager;
+    private Coroutine moveCoroutine;
 
     // Start is called before the first frame update
     void Start()
@@ -27,17 +29,24 @@ public class LockPick : MonoBehaviour
         isBroken = false;
         canClick = true;
         particleColor = new Color (0, 1, 0, 0.5f);
+        if (god != null)
+        {
+            gameManager = god.GetComponent<GameManager>();
+        }
     }
 
     // Update is called once per frame
     void Update()
     {
-        if(Input.GetMouseButtonDown(0) && canClick && !god.GetComponent<GameManager>().IsPaused())
+        if(Input.GetMouseButtonDown(0) && canClick && (gameManager == null || !gameManager.IsPaused()))
         {
             CheckColour();
         }
-        var main = ps.main;
-        main.startColor = particleColor;
+        if (ps != null)
+        {
+            var main = ps.main;
+            main.startColor = particleColor;
+        }
     }
 
     private void CheckColour(){
@@ -84,7 +93,11 @@ public class LockPick : MonoBehaviour
         if(currentPin != lockPins.Count - 1){
             currentPin++;
             canClick = false;
-            StartCoroutine(MoveTo(new Vector3(lockPins[currentPin].transform.position.x - 6f, transform.position.y, transform.position.z)));
+            if (moveCoroutine != null)
+            {
+                StopCoroutine(moveCoroutine);
+            }
+            moveCoroutine = StartCoroutine(MoveTo(new Vector3(lockPins[currentPin].transform.position.x - 6f, transform.position.y, transform.position.z)));
         }
     }
 
@@ -94,7 +107,11 @@ public class LockPick : MonoBehaviour
             currentPin--;
             lockPins[currentPin].GetComponent<LockPins>().ChangeSprite();
             canClick = false;
-            StartCoroutine(MoveTo(new Vector3(lockPins[currentPin].transform.position.x - 6f, transform.position.y, transform.position.z)));
+            if (moveCoroutine != null)
+            {
+                StopCoroutine(moveCoroutine);
+            }
+            moveCoroutine = StartCoroutine(MoveTo(new Vector3(lockPins[currentPin].transform.position.x - 6f, transform.position.y, transform.position.z)));
         }else{
             Snap();
         }
@@ -104,12 +121,13 @@ public class LockPick : MonoBehaviour
         while(!canClick){
             transform.position = Vector3.MoveTowards(transform.position, target, 3f * Time.deltaTime);
             //Debug.Log(transform.position.x - target.x);
-            if (transform.position.x == target.x){
+            if (Mathf.Abs(transform.position.x - target.x) < 0.01f){
+                transform.position = new Vector3(target.x, transform.position.y, transform.position.z);
                 canClick = true;
-                StopCoroutine(MoveTo(target));
             }
             yield return null;
         }
+        moveCoroutine = null;
     }
 
     public void ChangeSprite(){

@@ -22,12 +22,17 @@ public class SuspectController : MonoBehaviour
     private float maxWait = 3f;
     private int state = 0;
     private int newState = 1;
+    private Coroutine aiCoroutine;
+    private Coroutine punchCoroutine;
 
     // Start is called before the first frame update
     void Start()
     {
-        target = myPos.transform.position;
-        StartCoroutine(AI());
+        if (myPos != null)
+        {
+            target = myPos.transform.position;
+        }
+        aiCoroutine = StartCoroutine(AI());
     }
 
     // Update is called once per frame
@@ -78,9 +83,10 @@ public class SuspectController : MonoBehaviour
                 yield return null;
             }
             else if (state == 2){ //if it picks the attack state then it runs the attack function
-                StartCoroutine(Attack());
+                yield return StartCoroutine(Attack());
             }
         }
+        aiCoroutine = null;
     }
 
     private void Idle(){ //sets blocking and attacking to false
@@ -103,27 +109,44 @@ public class SuspectController : MonoBehaviour
         shield.SetActive(false);
         attack.SetActive(true);
         yield return new WaitForSeconds(1f); //gives a warning for one second
+        if (player == null || myPos == null)
+        {
+            Idle();
+            yield break;
+        }
         target = player.transform.position; //sets the teaget to the player's position
         attack.SetActive(false);
-        StartCoroutine(Punch(false)); //starts the punch function
-        StopCoroutine(Attack()); //stops this function
+        if (punchCoroutine != null)
+        {
+            StopCoroutine(punchCoroutine);
+        }
+        punchCoroutine = StartCoroutine(Punch()); //starts the punch function
+        yield return punchCoroutine;
     }
 
-    IEnumerator Punch(bool touch){
-        //Debug.Log(target);
-        transform.position = Vector3.MoveTowards (transform.position, target, 50 * Time.deltaTime);//move towards the target
-        if (transform.position.x == target.x && !touch){ //if it reaches the target and has not touched it befor then, chatge the target to the origional position and activate the player's hit function
-            target = myPos.transform.position;
-            touch = true;
-            player.GetComponent<PlayerController>().Hit(strength);
-        }else if (transform.position.x == target.x && touch){ //if it reaches the target for the second time start the idle function and the ai function and stop this function
-            Idle();
-            StartCoroutine(AI());
-            StopCoroutine(Attack());
+    IEnumerator Punch(){
+        bool touched = false;
+        while (attacking){
+            transform.position = Vector3.MoveTowards(transform.position, target, 50 * Time.deltaTime);//move towards the target
+            if (Mathf.Approximately(transform.position.x, target.x)){
+                if (!touched){
+                    target = myPos.transform.position;
+                    touched = true;
+                    PlayerController playerController = player != null ? player.GetComponent<PlayerController>() : null;
+                    if (playerController != null)
+                    {
+                        playerController.Hit(strength);
+                    }
+                }else{
+                    Idle();
+                }
+            }
+            yield return null;
         }
-        if(attacking){//if it is still attacking then wait one frame and repeteat this function
-            yield return 0;
-            StartCoroutine(Punch(touch));
+        punchCoroutine = null;
+        if (aiCoroutine == null)
+        {
+            aiCoroutine = StartCoroutine(AI());
         }
     }
 }

@@ -12,9 +12,16 @@ public class Timer30s : MonoBehaviour
     public List<GameObject> enable;
     public GameObject manager;
     public bool winAfter;
+    private Coroutine countdownCoroutine;
+    private GameManager gameManager;
 
     void Start()
     {
+        if (manager != null)
+        {
+            gameManager = manager.GetComponent<GameManager>();
+        }
+
         if (timerUI != null)
         {
             timerUI.text = timer.ToString();
@@ -24,8 +31,12 @@ public class Timer30s : MonoBehaviour
 
     public void StartTimer(int timerLength)
     {
+        if (countdownCoroutine != null)
+        {
+            StopCoroutine(countdownCoroutine);
+        }
         timer = timerLength;
-        StartCoroutine(Countdown());
+        countdownCoroutine = StartCoroutine(Countdown());
     }
 
     IEnumerator Countdown()
@@ -35,25 +46,42 @@ public class Timer30s : MonoBehaviour
             yield return new WaitForSeconds(1.0f);
             timer -= 1.0f;
             //Debug.Log("Time left: " + ((int)timer));
-            timerUI.text = timer.ToString();
+            if (timerUI != null)
+            {
+                timerUI.text = timer.ToString();
+            }
         }
         for (int i = 0; i < disableOnTimer.Count; i++)
         {
-            disableOnTimer[i].SetActive(false);
+            if (disableOnTimer[i] != null)
+            {
+                disableOnTimer[i].SetActive(false);
+            }
         }
         yield return new WaitForSeconds(1.0f);
         //Debug.Log("Time is up.");
         for(int i = 0;i<enable.Count;i++){
-            enable[i].SetActive(true);
+            if (enable[i] != null)
+            {
+                enable[i].SetActive(true);
+            }
         }
         for(int i = 0;i<disableAfterTimer.Count;i++){
-            disableAfterTimer[i].SetActive(false);
+            if (disableAfterTimer[i] != null)
+            {
+                disableAfterTimer[i].SetActive(false);
+            }
         }
         
+        if (gameManager == null)
+        {
+            yield break;
+        }
+
         if(winAfter){
-            manager.GetComponent<GameManager>().WinGame();
+            gameManager.WinGame();
         }else{
-            manager.GetComponent<GameManager>().LoseGame();
+            gameManager.LoseGame();
         }
     }
 }

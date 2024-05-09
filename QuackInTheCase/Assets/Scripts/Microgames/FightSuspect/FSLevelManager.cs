@@ -8,11 +8,29 @@ public class FSLevelManager : MonoBehaviour
     public GameObject susHP;
     public GameObject playerHP;
     public GameObject shield;
+    private Timer timer;
+    private GameManager gameManager;
+    private HP suspectHpComponent;
+    private HP playerHpComponent;
     
     // Start is called before the first frame update
     void Start()
     {
-        GetComponent<Timer>().StartTimer(30);
+        timer = GetComponent<Timer>();
+        gameManager = GetComponent<GameManager>();
+        if (susHP != null)
+        {
+            suspectHpComponent = susHP.GetComponent<HP>();
+        }
+        if (playerHP != null)
+        {
+            playerHpComponent = playerHP.GetComponent<HP>();
+        }
+
+        if (timer != null)
+        {
+            timer.StartTimer(30);
+        }
     }
 
     // Update is called once per frame
@@ -26,16 +44,21 @@ public class FSLevelManager : MonoBehaviour
 
     void CheckGameStatus()
     {
-        if (gameObject.GetComponent<Timer>().TimerStatus())
+        if (timer == null || playerHpComponent == null || suspectHpComponent == null)
         {
-            shield.SetActive(false);
+            return;
+        }
+
+        if (timer.TimerStatus())
+        {
+            if (shield != null) shield.SetActive(false);
             FailLevel();
-        } else if (playerHP.GetComponent<HP>().CheckHP()){
+        } else if (playerHpComponent.CheckHP()){
             //Debug.Log("ded");
-            shield.SetActive(false);
+            if (shield != null) shield.SetActive(false);
             FailLevel();
-        } else if (susHP.GetComponent<HP>().CheckHP()){
-            shield.SetActive(false);
+        } else if (suspectHpComponent.CheckHP()){
+            if (shield != null) shield.SetActive(false);
             WinLevel();
         }
 
@@ -44,12 +67,26 @@ public class FSLevelManager : MonoBehaviour
     private void WinLevel()
     {
         gameOver = true;
-        gameObject.GetComponent<GameManager>().WinGame();
+        if (timer != null)
+        {
+            timer.StopTimer();
+        }
+        if (gameManager != null)
+        {
+            gameManager.WinGame();
+        }
     }
     
     private void FailLevel()
     {
         gameOver = true;
-        gameObject.GetComponent<GameManager>().LoseGame();
+        if (timer != null)
+        {
+            timer.StopTimer();
+        }
+        if (gameManager != null)
+        {
+            gameManager.LoseGame();
+        }
     }
 }

@@ -7,45 +7,73 @@ public class CCLevelManager : MonoBehaviour
     private bool gameOver = false;
     public GameObject player;
     public GameObject obstacleGenerator;
+    private Timer levelTimer;
+    private GameManager gameManager;
+    private CarControlls carControls;
 
     // Start is called before the first frame update
     private void Start()
     {
-        gameObject.GetComponent<Timer>().StartTimer(20);
+        levelTimer = gameObject.GetComponent<Timer>();
+        gameManager = gameObject.GetComponent<GameManager>();
+        if (player != null)
+        {
+            carControls = player.GetComponent<CarControlls>();
+        }
+
+        if (levelTimer != null)
+        {
+            levelTimer.StartTimer(20);
+        }
     }
 
     // Update is called once per frame
     private void Update()
     {
-        if (!gameOver)
+        if (!gameOver && levelTimer != null && carControls != null)
         {
-            StartCoroutine(CheckGameStatus());
+            CheckGameStatus();
         }
     }
 
-    IEnumerator CheckGameStatus()
+    private void CheckGameStatus()
     {
-        if (gameObject.GetComponent<Timer>().TimerStatus())
+        if (levelTimer.TimerStatus())
         {
             Destroy(obstacleGenerator);
             WinLevel();
         }
-        else if (player.GetComponent<CarControlls>().HitStatus())
+        else if (carControls.HitStatus())
         {
-            yield return new WaitForSeconds(0.667f);
-            FailLevel();
+            StartCoroutine(FailAfterDelay());
         }
+    }
+
+    private IEnumerator FailAfterDelay()
+    {
+        gameOver = true;
+        if (levelTimer != null)
+        {
+            levelTimer.StopTimer();
+        }
+        yield return new WaitForSeconds(0.667f);
+        FailLevel();
     }
 
     private void WinLevel()
     {
         gameOver = true;
-            gameObject.GetComponent<GameManager>().WinGame();
+        if (gameManager != null)
+        {
+            gameManager.WinGame();
+        }
     }
 
     private void FailLevel()
     {
-        gameOver = true;
-            gameObject.GetComponent<GameManager>().LoseGame();
+        if (gameManager != null)
+        {
+            gameManager.LoseGame();
+        }
     }
 }
