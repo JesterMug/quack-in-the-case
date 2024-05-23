@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="186" height="48" viewBox="0 0 186 48" role="img" aria-label="Play in browser">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd766"/><stop offset="1" stop-color="#eeb128"/></linearGradient></defs>
+  <rect x="1" y="1" width="184" height="46" rx="12" fill="url(#g)"/>
+  <path d="M22 16.5v15l12-7.5z" fill="#1b1406"/>
+  <text x="44" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#1b1406">Play in browser</text>
+</svg>

@@ -1,0 +1,89 @@
+name: Play in browser (GitHub Pages)
+
+# Builds the Unity project for WebGL and publishes it to GitHub Pages.
+# Needs three repository secrets: UNITY_LICENSE (contents of your Unity_lic.ulf),
+# UNITY_EMAIL and UNITY_PASSWORD. Without them the build is skipped.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      licensed: ${{ steps.licence.outputs.licensed }}
+    steps:
+      - name: Check Unity licence secrets
+        id: licence
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          if [ -n "$UNITY_LICENSE" ] && [ -n "$UNITY_EMAIL" ] && [ -n "$UNITY_PASSWORD" ]; then
+            echo "licensed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "licensed=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Unity licence secrets are not set, so the WebGL build was skipped. Add UNITY_LICENSE, UNITY_EMAIL and UNITY_PASSWORD in Settings > Secrets and variables > Actions."
+          fi
+
+      - name: Free disk space
+        if: steps.licence.outputs.licensed == 'true'
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+
+      - uses: actions/checkout@v4
+        if: steps.licence.outputs.licensed == 'true'
+
+      - name: Cache Unity Library
+        if: steps.licence.outputs.licensed == 'true'
+        uses: actions/cache@v4
+        with:
+          path: QuackInTheCase/Library
+          key: Library-WebGL-${{ hashFiles('QuackInTheCase/Assets/**', 'QuackInTheCase/Packages/**', 'QuackInTheCase/ProjectSettings/**') }}
+          restore-keys: Library-WebGL-
+
+      - name: Build WebGL
+        if: steps.licence.outputs.licensed == 'true'
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          projectPath: QuackInTheCase
+          targetPlatform: WebGL
+          buildName: QuackInTheCase
+
+      - name: Add .nojekyll
+        if: steps.licence.outputs.licensed == 'true'
+        run: sudo touch build/WebGL/QuackInTheCase/.nojekyll
+
+      - uses: actions/configure-pages@v5
+        if: steps.licence.outputs.licensed == 'true'
+
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.licence.outputs.licensed == 'true'
+        with:
+          path: build/WebGL/QuackInTheCase
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.licensed == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes">
+    <title>{{{ PRODUCT_NAME }}}</title>
+    <link rel="stylesheet" href="TemplateData/style.css">
+  </head>
+  <body>
+    <main id="stage">
+      <div id="frame">
+        <canvas id="unity-canvas" tabindex="-1"></canvas>
+        <div id="loading">
+          <p class="title">{{{ PRODUCT_NAME }}}</p>
+          <div class="bar"><div id="progress"></div></div>
+          <p id="status">Loading…</p>
+        </div>
+      </div>
+      <nav id="controls">
+        <button id="fullscreen" type="button" title="Full screen">Full screen</button>
+      </nav>
+      <div id="warning" role="alert"></div>
+    </main>
+    <script>
+      var canvas = document.querySelector("#unity-canvas");
+      var loading = document.querySelector("#loading");
+      var progressBar = document.querySelector("#progress");
+      var statusText = document.querySelector("#status");
+      var warning = document.querySelector("#warning");
+
+      function showBanner(msg, type) {
+        var div = document.createElement("div");
+        div.className = "banner " + (type || "");
+        div.textContent = msg;
+        warning.appendChild(div);
+        if (type !== "error") {
+          setTimeout(function () { warning.removeChild(div); }, 6000);
+        }
+      }
+
+      var buildUrl = "Build";
+      var config = {
+        dataUrl: buildUrl + "/{{{ DATA_FILENAME }}}",
+        frameworkUrl: buildUrl + "/{{{ FRAMEWORK_FILENAME }}}",
+#if USE_THREADS
+        workerUrl: buildUrl + "/{{{ WORKER_FILENAME }}}",
+#endif
+#if USE_WASM
+        codeUrl: buildUrl + "/{{{ CODE_FILENAME }}}",
+#endif
+#if MEMORY_FILENAME
+        memoryUrl: buildUrl + "/{{{ MEMORY_FILENAME }}}",
+#endif
+#if SYMBOLS_FILENAME
+        symbolsUrl: buildUrl + "/{{{ SYMBOLS_FILENAME }}}",
+#endif
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+        productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+        productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+        showBanner: showBanner,
+      };
+
+      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+        showBanner("This game is designed for a keyboard and a larger screen. It may not be playable on a phone.");
+      }
+
+      var script = document.createElement("script");
+      script.src = buildUrl + "/{{{ LOADER_FILENAME }}}";
+      script.onload = function () {
+        createUnityInstance(canvas, config, function (progress) {
+          progressBar.style.width = Math.round(100 * progress) + "%";
+          statusText.textContent = "Loading… " + Math.round(100 * progress) + "%";
+        }).then(function (unityInstance) {
+          loading.style.display = "none";
+          canvas.focus();
+          document.querySelector("#fullscreen").onclick = function () {
+            unityInstance.SetFullscreen(1);
+          };
+        }).catch(function (message) {
+          statusText.textContent = "The game could not start.";
+          showBanner(String(message), "error");
+        });
+      };
+      document.body.appendChild(script);
+    </script>
+  </body>
+</html>

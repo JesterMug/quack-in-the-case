@@ -1,5 +1,8 @@
 # A Quack-in-the-Case
-![Chicken Page](https://raw.githubusercontent.com/JesterMug/quack-in-the-case/main/docs/images/chicken-page.png)
+<a href="https://jestermug.github.io/quack-in-the-case/"><img src="docs/buttons/play-in-browser.svg" alt="Play in browser" height="48"></a>&nbsp;
+<a href="https://leanpointer.itch.io/quack-in-the-case"><img src="docs/buttons/itch-downloads.svg" alt="Download on itch.io" height="48"></a>
+
+![Chicken Page](docs/images/chicken-page.png)
 ## Description
 **A Quack in the Case** is an engaging episode-based game where players assume the role of Detective Chicken, undercover as a duck, unravelling a dark conspiracy found through a burglary case gone wrong.
 
@@ -15,11 +18,16 @@
 5. **Case Analysis:** Sharpen your investigative skills by analyzing clues and piecing together the mystery.
 6. **Lock Pick:** Tackle locks to save potential victims.
 
-![TB Cassette Icon](https://raw.githubusercontent.com/JesterMug/quack-in-the-case/main/docs/images/tb-cassette.png)
+![TB Cassette Icon](docs/images/tb-cassette.png)
+
+## Playing
+- **In the browser:** [jestermug.github.io/quack-in-the-case](https://jestermug.github.io/quack-in-the-case/). Best on a computer with a keyboard.
+- **Windows and macOS:** download from [itch.io](https://leanpointer.itch.io/quack-in-the-case).
+- **From source:** open the `QuackInTheCase` folder in Unity 2022.3.7f1 and start from `Assets/Scenes/MenuScreen.unity`.
 
 ## Development Roadmap
 Stay tuned for exciting updates as we expand the game with more episodes, minigames, and features. Your feedback and suggestions are invaluable in shaping the future of *A Quack in the Case*.
 
 Thank you for quacking in with us! Enjoy solving crimes in a feathered disguise.
 
-![FC Chicken](https://raw.githubusercontent.com/JesterMug/quack-in-the-case/main/docs/images/fc-chicken.png)
+![FC Chicken](docs/images/fc-chicken.png)
