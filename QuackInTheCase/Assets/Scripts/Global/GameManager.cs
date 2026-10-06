@@ -1,15 +1,14 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using System.Text.RegularExpressions;
+using UnityEngine.Events;
+using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour, IDataPersistence
 {
     private bool isPaused = false;
     private bool gameOver = false;
     private int unlockedFirstEpisodeGames;
-    private int currentlyUnlockedFirstEpisodeGame;
     private int unlockedFirstEpisodeCutscenes;
-    private int currentlyUnlockedFirstEpisodeCutscene;
     public GameObject pauseMenu;
     public GameObject FailMenu;
     public GameObject SuccessMenu;
@@ -26,6 +25,7 @@ public class GameManager : MonoBehaviour, IDataPersistence
     private void Start()
     {
         DisableUI();
+        RouteContinueButtonToStory();
 
         if (GameObject.Find("ArcadeManager") != null)
         {
@@ -78,73 +78,60 @@ public class GameManager : MonoBehaviour, IDataPersistence
 
     public void SaveData(ref GameData data)
     {
-        if (currentlyUnlockedFirstEpisodeGame > unlockedFirstEpisodeGames)
-        {
-            Debug.Log("Saved in data.");
-            data.firstEpisodeUnlockedGames = this.currentlyUnlockedFirstEpisodeGame;
-        }
-
-        if (currentlyUnlockedFirstEpisodeCutscene > unlockedFirstEpisodeCutscenes)
-        {
-            data.firstEpisodeUnlockedScenes = this.currentlyUnlockedFirstEpisodeCutscene;
-        }
+        // Progress is written by StoryProgress as soon as a step is finished, so there is nothing extra to save here.
     }
 
     public void LevelWonRewards()
     {
-        if (dataPersistentManager == null)
-        {
-            Debug.LogWarning("DataPersistenceManager not found. Skipping level rewards save.");
-            return;
-        }
-
-        DataPersistenceManager persistence = dataPersistentManager.GetComponent<DataPersistenceManager>();
-        if (persistence == null)
-        {
-            Debug.LogWarning("DataPersistenceManager component missing. Skipping level rewards save.");
-            return;
-        }
-
-        persistence.LoadGame();
-
         string sceneName = SceneManager.GetActiveScene().name;
-        Match numberMatch = Regex.Match(sceneName, @"(\d+)$");
-        if (!numberMatch.Success)
-        {
-            Debug.LogWarning("Could not determine completed level from scene name: " + sceneName);
-            return;
-        }
-
-        int completedLevel = int.Parse(numberMatch.Groups[1].Value);
-        Debug.Log("Current level completed: " + completedLevel);
-        currentlyUnlockedFirstEpisodeGame = completedLevel + 1;
-
-        if (currentlyUnlockedFirstEpisodeGame == 6)
-        {
-            currentlyUnlockedFirstEpisodeCutscene = (2);
-        }
-
-        Debug.Log("Level unlocked = " + currentlyUnlockedFirstEpisodeGame);
-
-        persistence.SaveGame();
+        Debug.Log("Story step completed: " + sceneName);
+        StoryProgress.CompleteStep(sceneName);
     }
 
     public void cutsceneOver()
     {
-        string sceneName = SceneManager.GetActiveScene().name;
+        StoryProgress.CompleteStep(SceneManager.GetActiveScene().name);
+    }
 
-        switch (sceneName)
+    // Loads whatever comes next in the story after the current scene.
+    public void ContinueStory()
+    {
+        ButtonClick();
+        string next = StoryFlow.NextScene(SceneManager.GetActiveScene().name, StoryProgress.AccusedSuspect);
+        Debug.Log("Continuing story to " + next);
+        if (isPaused)
         {
-            case "E1C2-1":
-                currentlyUnlockedFirstEpisodeCutscene = 1;
-                break;
-            case "E1C2-2":
-                currentlyUnlockedFirstEpisodeCutscene = 2;
-                break;
-            default:
-                break;
+            UnpauseGame();
         }
-        dataPersistentManager.GetComponent<DataPersistenceManager>().SaveGame();
+        Time.timeScale = 1;
+        SceneManager.LoadScene(next);
+    }
+
+    // The pass screen's Continue button used to name the next scene by hand. Point it at the story order instead.
+    private void RouteContinueButtonToStory()
+    {
+        if (SuccessMenu == null)
+        {
+            return;
+        }
+
+        foreach (Button button in SuccessMenu.GetComponentsInChildren<Button>(true))
+        {
+            UnityEvent onClick = button.onClick;
+            bool wasSceneSwitch = false;
+            for (int i = 0; i < onClick.GetPersistentEventCount(); i++)
+            {
+                if (onClick.GetPersistentMethodName(i) == nameof(SwitchScene))
+                {
+                    onClick.SetPersistentListenerState(i, UnityEventCallState.Off);
+                    wasSceneSwitch = true;
+                }
+            }
+            if (wasSceneSwitch)
+            {
+                onClick.AddListener(ContinueStory);
+            }
+        }
     }
 
     public void ReloadScene()
@@ -162,6 +149,12 @@ public class GameManager : MonoBehaviour, IDataPersistence
     public void SwitchScene(string sceneToLoad)
     {
         ButtonClick();
+        // From the menu, a story minigame not yet beaten opens with its scene-setting cutscene.
+        if (SceneManager.GetActiveScene().name == StoryFlow.MenuScene && !ArcadeMode.Running
+            && StoryFlow.Interludes.Contains(sceneToLoad) && PlayerPrefs.GetInt("BestStars_" + sceneToLoad, 0) == 0)
+        {
+            sceneToLoad += StoryFlow.InterludeSuffix;
+        }
         SceneManager.LoadScene(sceneToLoad);
         Debug.Log("Switched scene to " + sceneToLoad);
 

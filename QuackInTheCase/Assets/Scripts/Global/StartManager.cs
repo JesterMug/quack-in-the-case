@@ -3,7 +3,8 @@ using UnityEngine;
 
 public class StartManager : MonoBehaviour
 {
-    private float delay = 3f;
+    [Tooltip("Seconds the instructions card shows. Minigames with their own how-to-play card set this to 0.")]
+    public float delay = 3.5f;
     public string musicToPlay;
     public GameObject game;
     public GameObject instructions;
@@ -22,12 +23,18 @@ public class StartManager : MonoBehaviour
         StartCoroutine(DelayStart());
     }
 
+    // Shows the instructions for a few seconds; any key or click after a short moment skips straight in.
     private IEnumerator DelayStart()
     {
-        while (delay > 0)
+        float shown = 0f;
+        while (shown < delay)
         {
-            yield return new WaitForSeconds(1.0f);
-            delay -= 1.0f;
+            shown += Time.unscaledDeltaTime;
+            if (shown > 0.4f && (Input.anyKeyDown || Input.GetMouseButtonDown(0)))
+            {
+                break;
+            }
+            yield return null;
         }
         instructions.SetActive(false);
         game.SetActive(true);

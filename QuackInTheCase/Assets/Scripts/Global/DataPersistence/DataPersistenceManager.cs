@@ -39,12 +39,14 @@ public class DataPersistenceManager : MonoBehaviour
     {
         Debug.Log("Initializing data to defaults.");
         this.gameData = new GameData();
-        SaveGame();
+        EnsureHandler();
+        dataHandler.Save(gameData);
         LoadGame();
     }
 
     public void LoadGame()
     {
+        EnsureHandler();
         this.gameData = dataHandler.Load();
         if (this.gameData == null)
         {
@@ -62,6 +64,10 @@ public class DataPersistenceManager : MonoBehaviour
 
     public void SaveGame()
     {
+        // Start from what is on disk so progress written elsewhere (for example by cutscenes) is never lost.
+        EnsureHandler();
+        gameData = dataHandler.Load() ?? gameData ?? new GameData();
+
         foreach (IDataPersistence dataPersistenceObj in DataPersistenceObjects)
         {
             dataPersistenceObj.SaveData(ref gameData);
@@ -72,9 +78,21 @@ public class DataPersistenceManager : MonoBehaviour
         dataHandler.Save(gameData);
     }
 
+    private void EnsureHandler()
+    {
+        if (dataHandler == null)
+        {
+            dataHandler = new FileDataHandler(Application.persistentDataPath, fileName);
+        }
+        if (DataPersistenceObjects == null)
+        {
+            DataPersistenceObjects = FindAllDataPersistenceObjects();
+        }
+    }
+
     private List<IDataPersistence> FindAllDataPersistenceObjects()
     {
-        IEnumerable<IDataPersistence> dataPersistencesObjects = FindObjectsOfType<MonoBehaviour>().OfType<IDataPersistence>();
+        IEnumerable<IDataPersistence> dataPersistencesObjects = FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Exclude).OfType<IDataPersistence>();
         return new List<IDataPersistence>(dataPersistencesObjects);
     }
 }
