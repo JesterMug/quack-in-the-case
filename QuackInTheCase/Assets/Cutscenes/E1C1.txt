@@ -1,0 +1,119 @@
+# Episode 1 intro: the break-in, the lead, and Bun's swift exit.
+speaker chicken "Detective Chicken" chicken_talk #FFFFFF
+speaker chief "Chief Gander" chief_talk #8FB3FF
+speaker bun "Bun" bun #FFB0EF
+speaker boss "??? (walkie-talkie)" "" #E8C547
+
+bg bg_bank_night
+rain on
+cam 0 3 3 0
+letterbox on
+title "Episode 1" "Before the Storm" 2.2
+fade in 1.2
+loop "alarm 2"
+pulse bg #FF9090 0.3
+cam 0 0 5.4 1.8
+actor van bun_van -16 -2.9 1 4
+sfx engine_rev
+move van 5.5 -2.9 1.3
+sfx screech
+actor bun bun 0 -2.4 1 6
+actor bag deeds_bag 0.9 -2.4 0.8 7
+hop bun 2
+say bun "Boss? BOSS. The vault's empty!"
+sfx "transmission 1"
+say boss "Empty? Then grab what's there."
+say bun "Just a sack of papers. And three tellers."
+say boss "Bring both."
+say bun "Boss, it's a two-seater."
+say boss "Make it work, Bun."
+actor crate locked_crate -2.6 -2.4 0.6 5
+sfx bonk
+move crate 4.5 -2.4 0.9
+remove crate
+move bag 4.6 -2.4 0.4
+remove bag
+walk bun 4.6 -2.4 0.5
+remove bun
+sfx thud
+sfx engine_rev
+move van 17 -2.9 1.1
+wait 0.4
+loop stop
+pulse stop
+fade out 1
+
+bg bg_precinct
+rain off
+amb crowd_loop
+remove van
+actor chief chief 3.2 -2.9 1 5 flip
+actor chicken chicken -1.2 -2.9 1 6
+actor clue carrot 1.0 -1.6 0.8 8
+fade in 0.8
+say chief "Savings and Loan. Robbed at two a.m."
+say chicken "What'd they get?"
+say chief "Nothing. Vault was empty."
+say chicken "A robbery of nothing. Bold."
+say chief "Plus a sack of property deeds. Plus three tellers."
+say chicken "Ah. A robbery of something."
+cam 1 -1 2.6 0.8
+say chief "This was by the vault. Bitten, not cut."
+sfx buck_buck
+say chicken "Buck teeth. Nerves. Snacks on the job. That's a rabbit."
+cam 0 0 5.4 0.8
+say chief "Bun Bunsworth. 12 Burrow Lane. Drives a van with his own name on it."
+say chicken "A criminal mastermind."
+say chief "Go get him."
+sfx buck_buck_bucka
+amb stop
+fade out 0.8
+
+bg bg_bun_house
+remove chief
+remove clue
+actor van bun_van 6.6 -4.7 1 4
+actor car police_car -16 -4.7 1 4
+actor chicken chicken -6.5 -3.9 1 6
+hide chicken
+fade in 0.6
+amb siren
+move car -6.8 -4.7 1.1
+sfx screech
+amb stop
+sfx thud
+show chicken
+walk chicken -0.5 -3.9 1.0
+walk chicken -0.5 -2.0 0.6
+sfx knock
+wait 0.25
+sfx knock
+wait 0.25
+sfx knock
+say chicken "Bun Bunsworth! Police! Open up!"
+say bun "Nobody's home!"
+say chicken "Then who's talking?"
+wait 0.7
+say bun "...The answering machine. Beep."
+say chicken "Bun."
+sfx glass
+shake 0.25 0.12
+actor bun bun 2.0 -0.3 1 3
+jump bun 4.6 -3.9 0.7 1.6
+sfx thud
+actor ex exclaim -0.5 -0.2 0.7 9
+say chicken "HEY!"
+remove ex
+walk bun 6.2 -3.9 0.35
+remove bun
+sfx engine_rev
+move van 17 -4.7 1.0
+sfx buck_buck_bawk
+say chicken "Every. Single. Time."
+walk chicken -6.6 -3.9 0.7
+remove chicken
+amb siren
+sfx screech
+move car 17 -4.7 1.0
+fade out 0.6
+end

@@ -1,0 +1,80 @@
+# Episode 1 outro. E1C2-1 plays it for the Pigeon, E1C2-2 for the Cat.
+speaker chicken "Detective Chicken" chicken_talk #FFFFFF
+speaker chief "Chief Gander" chief_talk #8FB3FF
+speaker teller "Teller" teller #8FB3FF
+speaker cat "Mittens Malone" cat #C9C9C9
+speaker pigeon "Coo-Coo Carlo" pigeon #6BA4D9
+
+music "8. Track 8"
+bg bg_precinct
+letterbox on
+actor chief chief 3.2 -2.9 1 5 flip
+actor chicken chicken -1 -2.9 1 6
+actor t1 teller -4.6 -2.9 1 6
+actor t2 teller -6.2 -2.9 1 6
+actor kid duckling -5.4 -2.9 1 7
+fade in 1
+hop t1 1
+say teller "Thank you, Detective! It was SO dark in that crate."
+say teller "And it smelled of carrots."
+say teller "We heard them in the van. 'The Flock wants the deeds.' 'The big drain.'"
+actor q question -1 -0.7 0.7 9
+say chicken "The Flock. The big drain. Lovely. Clear as mud."
+remove q
+say chief "Your suspect's in the cell. Go have a chat."
+
+fade out 0.6
+bg bg_cell
+remove chief
+remove t1
+remove t2
+remove kid
+actor chicken chicken -1.8 -3.3 1 6
+[cat] actor suspect cat 5.6 -3.3 0.7 2 flip
+[pigeon] actor suspect pigeon 5.6 -3.3 0.75 2 flip
+actor bars cell_bars 4.8 -5.44 1 8
+cam 0 -1 4.2 0
+fade in 0.6
+sfx thud
+shake 0.15 0.06
+[cat] say cat "Detective. I'm a cat. I don't even like water. Why would I want a pond?"
+[pigeon] say pigeon "Coo. I just carry the messages, chicken. I don't write 'em."
+say chicken "Then who writes them?"
+[cat] say cat "Someone bigger than me. The Flock only trusts ducks."
+[pigeon] say pigeon "Someone way bigger. And the Flock only lets ducks in."
+[cat] say cat "Good luck getting a duck to talk to a chicken."
+[pigeon] say pigeon "Ducks don't talk to chickens. Everybody knows that."
+cam -1.8 -1.5 2.6 1
+wait 0.6
+say chicken "...I don't like where this is going."
+
+fade out 0.6
+bg bg_precinct
+remove suspect
+remove bars
+actor chicken chicken -1 -2.9 1 6
+actor chief chief 3.2 -2.9 1 5 flip
+cam 0 0 5.4 0
+fade in 0.6
+say chief "Ducks only. We'll never get anyone inside."
+wait 0.5
+cam 1 -1.4 3 1.2
+wait 0.6
+say chicken "Chief. Why are you looking at me like that?"
+actor bill fake_bill 1.1 4 0.8 9
+sfx plop
+move bill 1.1 -1.6 0.5
+sfx coin
+sfx dun_dun
+say chief "Pack a bill, Detective. You're going undercover."
+actor ex exclaim -1 -0.6 0.7 9
+hop chicken 2
+sfx hen_bawk
+say chicken "Oh no."
+remove ex
+say chief "Oh yes."
+music stop
+cam 0 0 5.4 1
+title "To be continued..." "Episode 2: Undercover Quacker" 2.2
+fade out 1
+end
