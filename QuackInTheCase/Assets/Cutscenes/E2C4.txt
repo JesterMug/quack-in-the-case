@@ -1,0 +1,39 @@
+# Episode 2 finale: what the notepad and Gary add up to.
+speaker chicken "Detective Chicken" chicken_talk #FFFFFF
+speaker chief "Chief Gander" chief_talk #8FB3FF
+speaker radio "Radio" "" #E8C547
+
+music "8. Track 8"
+bg bg_precinct
+letterbox on
+actor chief chief 3.4 -2.9 1 5 flip
+actor chicken chicken -0.8 -2.9 1 6
+actor d1 deed 1.0 -1.6 0.5 8
+actor d2 gala_invite 1.9 -1.6 0.6 8
+fade in 1
+say chief "So. You fell in a pond, stole a notepad, and made a goon cry."
+say chicken "Gary cried on his own. I just held up a loyalty card."
+say chief "And?"
+say chicken "Every forged deed: signed with a loopy P. The note: signed with a loopy P."
+say chicken "And this invite to tomorrow's Pond Gala..."
+cam 1.4 -1 2.4 0.8
+sfx sparkle_rise
+say chief "...signed with a loopy P."
+wait 0.6
+say chicken "Who in Featherbrook signs everything with a P?"
+say chief "Postmaster Pratt?"
+say chicken "Retired. Lives in Spain."
+say chief "...Mayor Puddleby."
+cam 0 0 5.4 0.8
+say chief "Nobody arrests a mayor over a squiggle. He kisses ducklings. He cuts ribbons."
+say chicken "Then we get him to say it out loud."
+sfx "transmission 1"
+say radio "...don't miss tomorrow's Pond Gala, hosted by your beloved Mayor Puddleby!"
+say chicken "One gala. Two hundred ducks. One mayor who loves a microphone."
+say chief "Your disguise is ruined."
+sfx buck_buck
+say chicken "I've got a spare cap."
+music stop
+title "To be continued..." "Episode 3: The Big Quack" 2.2
+fade out 1
+end

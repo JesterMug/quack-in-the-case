@@ -1,0 +1,66 @@
+# Episode 2 opening: the disguise, and a new duck at the pond.
+speaker chicken "Detective Chicken" chicken_talk #FFFFFF
+speaker dee "Dee Duckworth" chicken_duck #8CD17D
+speaker chief "Chief Gander" chief_talk #8FB3FF
+speaker waddle "Mrs Waddle" waddle #DC78AA
+
+music "1. Track 1"
+bg bg_locker
+letterbox on
+title "Episode 2" "Undercover Quacker" 2.2
+actor chicken chicken -2 -2.9 1 6
+actor chief chief -6.5 -2.9 1 5
+fade in 1
+say chief "Lesson one. The bill."
+walk chicken 5.6 -2.9 0.9
+wait 0.4
+flash
+sfx chime_up
+swap chicken chicken_duck
+hop chicken 1
+say dee "It's itchy."
+say chief "Lesson two. Ducks don't strut. Ducks waddle."
+walk chicken -2 -2.9 1.0
+walk chicken 4 -2.9 1.0
+say chief "Less strut. More waddle."
+walk chicken -2 -2.9 0.7
+walk chicken 1 -2.9 0.5
+face chicken left
+say chief "Lesson three. Let's hear the quack."
+sfx hen_bawk
+say dee "BAWK!"
+say chief "That was a chicken noise."
+sfx quack
+shake 0.15 0.05
+say dee "...Quack?"
+wait 0.5
+say chief "It'll do. You're Dee Duckworth now. New in town. Definitely a duck."
+
+fade out 0.8
+music "1. Track 1"
+bg bg_pond_day
+amb crowd_loop
+cam 0 -1 5.4 0
+remove chief
+actor chicken chicken_duck -11 -4.7 1 6
+actor waddle waddle 5.5 -4.7 1 5 flip
+actor kid1 duckling 7 -4.7 1 6 flip
+fade in 0.8
+walk chicken 2.6 -4.7 2.2
+hop waddle 1
+say waddle "Ooh, a new face! Welcome to the pond, dear."
+say dee "Quack. Hello. Dee Duckworth. Regular duck."
+cam 4 -2.5 3.2 0.8
+wait 0.5
+say waddle "Of course you are."
+cam 0 -1 5.4 0.8
+say waddle "You've come at a funny time. Neighbours keep 'selling' their homes."
+say waddle "Papers they never signed. Then men in sunglasses turn up."
+say dee "The Flock?"
+say waddle "Don't say that word near the bread. It curdles."
+sfx sparkle
+say waddle "Here, dear, help with the morning rush and I'll tell you everything."
+say dee "I've never caught a bread roll in my life."
+say waddle "Then today's very exciting for you."
+fade out 0.8
+end
