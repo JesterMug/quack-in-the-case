@@ -1,0 +1,44 @@
+# Episode 3 opening: the Pond Gala, and the lights go out.
+speaker dee "Dee Duckworth" chicken_duck #8CD17D
+speaker mayor "Mayor Puddleby" mayor #E8C547
+speaker waddle "Mrs Waddle" waddle #DC78AA
+speaker goon "Goon" goon #A0A0A0
+
+music "Can't espace with us "
+bg bg_ballroom
+amb crowd_loop
+letterbox on
+title "Episode 3" "The Big Quack" 2.2
+actor podium podium 0 -0.95 1 4
+actor mayor mayor -0.2 -0.95 1 3
+actor waddle waddle -6.6 -2.9 1 5
+actor dee chicken_duck -4.6 -2.9 1 6
+actor guest1 guest_tophat 5 -2.9 1 5 flip
+actor guest2 duckling 6.4 -2.9 1 6 flip
+actor g1 goon 8.3 -2.9 1 5 flip
+cam 0 1 2.8 0
+fade in 1
+sfx quack_chorus
+say mayor "Friends! Ducks! Ducklings! Welcome to the Pond Gala!"
+say mayor "Tonight we celebrate our beautiful pond. For the last ti... for the FIRST time this week!"
+cam 0 0 5.4 1.2
+say waddle "He's checked his watch nine times, dear."
+say dee "That's eight more than a mayor needs."
+walk g1 2 -2.9 1
+say goon "Boss. Trucks are rolling."
+say mayor "Marvellous! Er... marvellous canapes, everyone!"
+cam -4.6 -1.6 2.4 0.6
+say dee "The trucks. It's happening tonight."
+cam 0 0 5.4 0.4
+say mayor "Gary. The lights."
+sfx bonk
+amb stop
+sfx thud
+fade out 0.15
+music stop
+wait 0.4
+sfx quack_chorus
+narrate "Two hundred ducks, all quacking in the dark."
+say mayor "Toodle-oo!"
+say dee "Oh, no you don't."
+end
