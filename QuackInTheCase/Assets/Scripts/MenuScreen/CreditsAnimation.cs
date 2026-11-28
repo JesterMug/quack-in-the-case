@@ -11,7 +11,7 @@ public class CreditsAnimation : MonoBehaviour
 
     void Update()
     {
-        if (rollCredits)
+        if (rollCredits && !PartyCentred())
         {
             transform.Translate(Vector3.up * speed * Time.deltaTime);
         }
@@ -24,6 +24,16 @@ public class CreditsAnimation : MonoBehaviour
         {
             speed = 40;
         }
+    }
+
+    // Stop scrolling once the dance party at the end of the credits reaches the middle of the screen.
+    private bool PartyCentred()
+    {
+        CreditsDanceParty party = GetComponent<CreditsDanceParty>();
+        if (party == null || party.Party == null) return false;
+        RectTransform credits = (RectTransform)transform;
+        float partyY = credits.anchoredPosition.y + party.Party.anchoredPosition.y;
+        return partyY >= 0f;
     }
 
     private IEnumerator Delay()

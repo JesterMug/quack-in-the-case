@@ -8,6 +8,9 @@ public class FirstEpisode : MonoBehaviour
     private int cutscenesUnlocked = 0;
     public List<GameObject> Ep1Unlockables = new List<GameObject>();
     public List<GameObject> Ep1Cutscenes = new List<GameObject>();
+    [Tooltip("The outro buttons for each accusation. Only the one that matches the Case Analysis choice is shown.")]
+    public GameObject pigeonOutro;
+    public GameObject catOutro;
 
     void Start()
     {
@@ -43,6 +46,16 @@ public class FirstEpisode : MonoBehaviour
             {
                 Ep1Cutscenes[i].SetActive(false);
             }
+        }
+
+        int accused = StoryProgress.AccusedSuspect;
+        if (accused == 1 && pigeonOutro != null)
+        {
+            pigeonOutro.SetActive(false);
+        }
+        else if (accused == 2 && catOutro != null)
+        {
+            catOutro.SetActive(false);
         }
     }
 
