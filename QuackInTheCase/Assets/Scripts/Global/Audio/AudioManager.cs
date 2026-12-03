@@ -101,11 +101,11 @@ public class AudioManager : MonoBehaviour
 
     public float SavedMusicVolume()
     {
-        return PlayerPrefs.GetFloat(musicVolumeKey, 1.0f);
+        return PlayerPrefs.GetFloat(musicVolumeKey, GameAudio.DefaultMusicVolume);
     }
 
     public float SavedSFXVolume()
     {
-        return PlayerPrefs.GetFloat(sfxVolumeKey, 1.0f);
+        return PlayerPrefs.GetFloat(sfxVolumeKey, GameAudio.DefaultSfxVolume);
     }
 }
