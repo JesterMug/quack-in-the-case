@@ -1,0 +1,18 @@
+# Before the Quack Check: the Flock's door has a password.
+speaker dee "Dee Duckworth" chicken_duck_blown #8CD17D
+speaker goon "Goon" goon #A0A0A0
+
+bg bg_hideout
+actor goon goon 3.2 -2.9 1 5 flip
+actor dee chicken_duck -3.0 -2.9 1 6
+letterbox on
+fade in 0.5
+sfx knock
+say goon "Password."
+say dee "...Bread?"
+say goon "No password. You quack the Flock song. Every real duck knows it."
+say dee "Of course. The song. That I know. Very well."
+sfx quack_chorus
+say goon "Keep up, new girl. Miss a beat and you're out."
+fade out 0.4
+end

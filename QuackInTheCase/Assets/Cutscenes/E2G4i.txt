@@ -1,0 +1,26 @@
+# Before the Lily Pad Hop: nowhere left to run but the pond.
+speaker dee "Dee Duckworth" chicken_duck #8CD17D
+speaker gary "Gary" goon2 #C49A6C
+speaker goon "Goon" goon #A0A0A0
+
+bg bg_pond_day
+actor dee chicken_duck_blown -12 -4.7 1 6
+actor files folder -12 -2.9 0.6 7
+letterbox on
+cam 0 -1 5.4 0
+fade in 0.4
+loop footsteps
+walk dee -5.6 -4.7 0.8 nowait
+move files -5.0 -2.9 0.8
+loop stop
+sfx squeak
+say dee "Water. Why is it always water."
+actor g2 goon2 -14 -4.7 1 5
+walk g2 -10 -4.7 0.6
+say gary "Get the chicken! Ducks can swim!"
+say dee "I am not a duck, Gary!"
+say gary "...Then why are you running to a pond?"
+sfx splash
+say dee "Lily pads. Lily pads. Please be sturdy lily pads."
+fade out 0.4
+end

@@ -1,0 +1,23 @@
+# Before Grill Gary: Gary in the interview room.
+speaker chicken "Detective Chicken" chicken_talk #FFFFFF
+speaker chief "Chief Gander" chief_talk #8FB3FF
+speaker gary "Gary" goon2 #C49A6C
+
+bg bg_precinct
+actor gary goon2 3.6 -2.9 1 5 flip
+actor chicken chicken -2.4 -2.9 1 6
+actor chief chief -5.4 -2.9 1 5
+letterbox on
+fade in 0.5
+say chief "Caught him at the bakery. Seven baguettes."
+say gary "I'm not saying nothing."
+say chicken "Anything."
+say gary "I'm not saying that neither."
+actor files folder 0.6 -1.6 0.8 8
+sfx thud
+shake 0.2 0.1
+say chicken "Gary. Let's talk about where you were Tuesday."
+say gary "...Which Tuesday?"
+sfx dun_dun
+fade out 0.4
+end

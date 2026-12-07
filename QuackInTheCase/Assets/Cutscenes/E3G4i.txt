@@ -1,0 +1,34 @@
+# Before the Pump House: Gary switches sides.
+speaker dee "Dee Duckworth" chicken_duck #8CD17D
+speaker gary "Gary" goon2 #C49A6C
+
+bg bg_pumphouse
+actor p0 pipe_straight -8.0 -1.6 1 2
+actor p1 pipe_straight -6.4 -1.6 1 2
+actor p2 pipe_straight -4.8 -1.6 1 2
+actor p3 pipe_straight -3.2 -1.6 1 2
+actor p4 pipe_straight -1.6 -1.6 1 2
+actor p5 pipe_tee 0.0 -1.6 1 2
+actor p6 pipe_straight 1.6 -1.6 1 2
+actor p7 pipe_straight 3.2 -1.6 1 2
+actor p8 pipe_straight 4.8 -1.6 1 2
+actor p9 pipe_straight 6.4 -1.6 1 2
+actor p10 pipe_straight 8.0 -1.6 1 2
+actor valve wheel 4.8 -1.6 0.9 4
+actor dee chicken_duck_blown -3.2 -4.4 1 6
+letterbox on
+fade in 0.5
+sfx glug
+spin valve
+say dee "The pumps. They've run every pipe backwards."
+actor g2 goon2 9 -4.4 1 5 flip
+walk g2 3.2 -4.4 0.8
+say gary "Detective. I quit the Flock."
+say dee "Gary?"
+say gary "My nan lives on that pond. Pipes are a puzzle. I'm rubbish at puzzles."
+say dee "Lucky for you, I'm brilliant at them."
+sfx buck_buck_bucka
+say gary "...Did you just cluck?"
+say dee "Quack."
+fade out 0.4
+end

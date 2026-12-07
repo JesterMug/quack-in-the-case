@@ -1,0 +1,25 @@
+# Before the Lock Picking: something in the crate is knocking.
+speaker chicken "Detective Chicken" chicken_talk #FFFFFF
+speaker chief "Chief Gander" chief_talk #8FB3FF
+speaker teller "Muffled Teller" "" #8FB3FF
+
+bg bg_precinct
+actor crate locked_crate 1.2 -2.9 1.3 5
+actor chief chief 4.4 -2.9 1 5 flip
+actor chicken chicken -2.4 -2.9 1 6
+letterbox on
+fade in 0.5
+sfx knock
+wait 0.2
+sfx knock
+hop crate 1
+say teller "Hello? Is it morning? It smells like carrots in here."
+say chief "The tellers! Bun padlocked them in the crate."
+say chicken "Who's got the key?"
+say chief "Bun swallowed it."
+say chicken "...We'll pick it."
+say chief "With what? You haven't got a hairpin."
+say chicken "I've got a comb."
+sfx sparkle
+fade out 0.5
+end

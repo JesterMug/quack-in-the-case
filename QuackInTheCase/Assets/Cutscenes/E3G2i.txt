@@ -1,0 +1,24 @@
+# Before Which Truck?: three trucks, one key.
+speaker dee "Dee Duckworth" chicken_duck_blown #8CD17D
+speaker waddle "Mrs Waddle" waddle #DC78AA
+speaker goon "Goon" goon #A0A0A0
+
+bg bg_townhall_night
+actor t1 drain_truck -16 -4.6 0.8 4
+actor t2 drain_truck -22 -4.6 0.8 3
+actor t3 drain_truck -28 -4.6 0.8 2
+actor dee chicken_duck_blown -2 -3.0 1 6
+actor waddle waddle 2 -3.0 1 5 flip
+letterbox on
+fade in 0.4
+sfx engine_rev
+move t1 20 -4.6 1.6 nowait
+move t2 20 -4.6 1.9 nowait
+move t3 20 -4.6 2.2
+say waddle "Three trucks, dear! Which one's got the pump key?"
+say dee "The goons were chatting all night. Loudly. About everything."
+say waddle "Goons do love a chat."
+sfx snap
+say dee "Get me a notebook. This one we solve with our heads."
+fade out 0.4
+end
