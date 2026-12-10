@@ -1,6 +1,6 @@
 # A Quack-in-the-Case
-<a href="https://jestermug.github.io/quack-in-the-case/"><img src="docs/buttons/play-in-browser.svg" alt="Play in browser" height="48"></a>&nbsp;
-<a href="https://leanpointer.itch.io/quack-in-the-case"><img src="docs/buttons/itch-downloads.svg" alt="Download on itch.io" height="48"></a>
+<a href="https://jestermug.github.io/quack-in-the-case/"><img src="docs/buttons/play-in-browser.svg" alt="Play in browser" height="57"></a>&nbsp;
+<a href="https://leanpointer.itch.io/quack-in-the-case"><img src="docs/buttons/itch-downloads.svg" alt="Download on itch.io" height="57"></a>
 
 ![Chicken Page](docs/images/chicken-page.png)
 ## Description
