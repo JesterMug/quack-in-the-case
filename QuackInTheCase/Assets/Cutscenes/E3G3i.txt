@@ -1,0 +1,25 @@
+# Before Cork the Drains: the pond goes glug.
+speaker dee "Dee Duckworth" chicken_duck #8CD17D
+speaker waddle "Mrs Waddle" waddle #DC78AA
+speaker ducks "Every Duck at the Pond" teller #8CD17D
+
+bg bg_pond_day
+actor dee chicken_duck_blown -5.6 -4.7 1 6
+actor waddle waddle -7.4 -4.7 1 5
+actor w1 whirlpool1 -1 -3.6 0.9 3
+actor w2 whirlpool2 3 -3.4 0.9 3
+letterbox on
+cam 0 -1 5.4 0
+fade in 0.4
+sfx glug
+spin w1
+spin w2
+say waddle "The pond! It's going down the plughole!"
+sfx glug
+say dee "Corks. We need corks. Lots of corks."
+say waddle "The gala had forty bottles of fizz!"
+say dee "Of course it did."
+sfx quack_chorus
+say ducks "QUACK!"
+fade out 0.4
+end

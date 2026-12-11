@@ -1,0 +1,44 @@
+# Episode 2: inside the Flock.
+speaker dee "Dee Duckworth" chicken_duck #8CD17D
+speaker goon "Goon" goon #A0A0A0
+speaker gary "Gary" goon2 #C49A6C
+speaker swanson "Big Swanson" swanson #FFFFFF
+speaker cat "Mittens Malone" cat #C9C9C9
+speaker pigeon "Coo-Coo Carlo" pigeon #6BA4D9
+
+music "Space intruder "
+bg bg_hideout
+amb crowd_loop
+letterbox on
+actor sw swanson 8 -2.9 1 4 flip
+actor g1 goon -7.5 -2.9 1 5
+actor g2 goon2 -5.8 -2.9 1 5
+actor dee chicken_duck -3.6 -2.9 1 6
+fade in 1
+say goon "Nice quacking, new girl. Welcome to the Flock."
+say gary "I'm Gary. I do the bread runs."
+say dee "Charmed."
+sfx whoosh
+[cat] actor suspect cat 3.2 -2.9 0.7 3 flip
+[pigeon] actor suspect pigeon 3.2 -2.9 0.75 3 flip
+cam 2 -1 3.6 0.8
+[cat] say cat "Evening, birds. Out on bail. The boss has friends in high places."
+[pigeon] say pigeon "Coo! Out on bail, birds. The boss has friends in high places."
+swap dee chicken_duck_sweat
+[cat] say cat "Operation Big Drain is on. Night of the Pond Gala."
+[pigeon] say pigeon "Operation Big Drain is on. Night of the Pond Gala."
+[cat] say cat "Pond goes glug, mud goes up for sale, and we own every deed."
+[pigeon] say pigeon "Pond goes glug, we sell the mud, and we own every deed. Coo!"
+cam 0 0 5.4 0.8
+say gary "And the ducks who live there?"
+[cat] say cat "They can live in a puddle. I'm a cat. I don't care."
+[pigeon] say pigeon "They can live in the fountain. I do."
+say swanson "Files go in the boss's office. Nobody goes in the office."
+say goon "Except you, Swanson."
+say swanson "Except me."
+cam -3.6 -1.6 2.4 0.6
+say dee "Files. Office. One very large swan."
+say dee "...Easy."
+amb stop
+fade out 0.8
+end

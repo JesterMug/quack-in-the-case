@@ -1,0 +1,30 @@
+# Before The Big Quack: the confession, drowned in static.
+speaker chicken "Detective Chicken" chicken_duck_blown #FFFFFF
+speaker waddle "Mrs Waddle" waddle #DC78AA
+speaker ducks "Every Duck at the Pond" teller #8CD17D
+
+bg bg_townhall_night
+actor dee chicken_duck_blown -1.2 -3.0 1 6
+actor waddle waddle -3.2 -3.0 1 5
+actor k1 duckling 2.0 -3.0 1 6
+actor k2 duckling 3.2 -3.0 1 6
+actor spk speaker 6.2 -3.0 1 4
+letterbox on
+fade in 0.5
+amb crowd_loop
+sfx "error 3"
+shake 0.25 0.08
+say chicken "The tape's playing, but the goons jammed the speakers!"
+sfx "error 3"
+say waddle "All anyone can hear is fuzz, dear."
+say chicken "Then we need something louder than fuzz."
+hop k1 2
+hop k2 2
+sfx quack_baby_double
+say waddle "Two hundred ducks?"
+say chicken "Two hundred ducks."
+sfx quack_chorus
+say ducks "QUAAACK!"
+amb stop
+fade out 0.4
+end

@@ -13,26 +13,128 @@ EditorBuildSettings:
     guid: b6357c472cc584bfdac6aab3b01dba96
   - enabled: 1
     path: Assets/Scenes/Episode 1/E1G1.unity
-    guid: df49c430b682a744e8b55963c3d19818
+    guid: 6959a5287e9964f6b928addc18647450
+  - enabled: 1
+    path: Assets/Scenes/Episode 1/E1G1i.unity
+    guid: a433add5548d4452bae71e0a7af30b9a
   - enabled: 1
     path: Assets/Scenes/Episode 1/E1G2.unity
-    guid: 3a4a8ce6514d84049a601cf37afff440
+    guid: 58787783ede884dfb9c4d78336f0aeb6
+  - enabled: 1
+    path: Assets/Scenes/Episode 1/E1G2i.unity
+    guid: 6056a446154224936b32bb52711567f9
   - enabled: 1
     path: Assets/Scenes/Episode 1/E1G3.unity
-    guid: 756039944969c104db2628ac39b4aff8
+    guid: 728be6c0e3c0f49588c02b28891c1fcb
+  - enabled: 1
+    path: Assets/Scenes/Episode 1/E1G3i.unity
+    guid: af12ac7d87d9b40b598382c7fb1319e7
   - enabled: 1
     path: Assets/Scenes/Episode 1/E1G4.unity
-    guid: 95f8606fd2f434d4499f95544921ce0d
+    guid: 8ffe5d660384243fcb6b32d839284830
+  - enabled: 1
+    path: Assets/Scenes/Episode 1/E1G4i.unity
+    guid: 5a1eda3a090f543c09e57631373afa62
   - enabled: 1
     path: Assets/Scenes/Episode 1/E1G5.unity
-    guid: 8db68e3ae902e6e4faead3b3358a72e5
+    guid: acf4652ed386a47159f21daea19f29c2
+  - enabled: 1
+    path: Assets/Scenes/Episode 1/E1G5i.unity
+    guid: e152225b5eb234e3db223b3ec071cda9
   - enabled: 1
     path: Assets/Scenes/Episode 1/E1G6.unity
-    guid: 19dd00ddd25fe204cb35fcf524b153bc
+    guid: d747b28b0079b44c5827236b118f532b
+  - enabled: 1
+    path: Assets/Scenes/Episode 1/E1G6i.unity
+    guid: e16b331b12c6a4cc1b19864b34c3e063
   - enabled: 1
     path: Assets/Scenes/Episode 1/E1C2-1.unity
     guid: 620097be8cca14cd89e092dc7ed458b1
   - enabled: 1
     path: Assets/Scenes/Episode 1/E1C2-2.unity
     guid: b08bba1219bde425f86f6de5a1fb9950
+  - enabled: 1
+    path: Assets/Scenes/Episode 2/E2C1.unity
+    guid: 8d309976b099d4e60bc0f81edee7c67d
+  - enabled: 1
+    path: Assets/Scenes/Episode 2/E2G1.unity
+    guid: 533a75185c7ac47eea5c509b07ec80f0
+  - enabled: 1
+    path: Assets/Scenes/Episode 2/E2G1i.unity
+    guid: 65756a2d6793341cabc6e2a6556e03d1
+  - enabled: 1
+    path: Assets/Scenes/Episode 2/E2G2.unity
+    guid: b19918c311ed74163965c117c066b69c
+  - enabled: 1
+    path: Assets/Scenes/Episode 2/E2G2i.unity
+    guid: 8c7ef642b17e645e990b4324b1891a85
+  - enabled: 1
+    path: Assets/Scenes/Episode 2/E2C2.unity
+    guid: 68c0c771cf39444149f67dcfd1e5ec23
+  - enabled: 1
+    path: Assets/Scenes/Episode 2/E2G3.unity
+    guid: f544234c91c3b4324b564ba51c6676c4
+  - enabled: 1
+    path: Assets/Scenes/Episode 2/E2C3.unity
+    guid: 0cab32e01a928499aa51cfafa77d0b2d
+  - enabled: 1
+    path: Assets/Scenes/Episode 2/E2G4.unity
+    guid: 9943c98cfa02a45faa011be1d0fa5edc
+  - enabled: 1
+    path: Assets/Scenes/Episode 2/E2G4i.unity
+    guid: 2e27ace5eeaac4dc580c9820bc4de9bb
+  - enabled: 1
+    path: Assets/Scenes/Episode 2/E2G5.unity
+    guid: 24bf9d4523a1a488b8a1fb084fdcfee3
+  - enabled: 1
+    path: Assets/Scenes/Episode 2/E2G5i.unity
+    guid: 1d4d56a58303e4915af00b76cf5dec24
+  - enabled: 1
+    path: Assets/Scenes/Episode 2/E2G6.unity
+    guid: 2631d4ab6ed66492dbe1570a576449d7
+  - enabled: 1
+    path: Assets/Scenes/Episode 2/E2G6i.unity
+    guid: 20f965b9faab34247843846a053bdc6d
+  - enabled: 1
+    path: Assets/Scenes/Episode 2/E2C4.unity
+    guid: ccac4d5bff5d34edba0783306749db5d
+  - enabled: 1
+    path: Assets/Scenes/Episode 3/E3C1.unity
+    guid: dc2f86656bd6a4f66a87595a4ecfce09
+  - enabled: 1
+    path: Assets/Scenes/Episode 3/E3G1.unity
+    guid: a344c95b13efa41c3884912a5055cfea
+  - enabled: 1
+    path: Assets/Scenes/Episode 3/E3G2.unity
+    guid: 82abc64e7848c489dac5dfede0a09bdc
+  - enabled: 1
+    path: Assets/Scenes/Episode 3/E3G2i.unity
+    guid: 1d32c5e831dab4fd7a8f4d2da49317e3
+  - enabled: 1
+    path: Assets/Scenes/Episode 3/E3G3.unity
+    guid: d091739c9e7fb4d909c4e1967592ccc6
+  - enabled: 1
+    path: Assets/Scenes/Episode 3/E3G3i.unity
+    guid: ae0c07e4dbce248f68b79ce16a12d93a
+  - enabled: 1
+    path: Assets/Scenes/Episode 3/E3G4.unity
+    guid: 7b407437efcef48dd9acf1e9b5da9688
+  - enabled: 1
+    path: Assets/Scenes/Episode 3/E3G4i.unity
+    guid: e5d14649825d54b5ba8a1941fa495a73
+  - enabled: 1
+    path: Assets/Scenes/Episode 3/E3C2.unity
+    guid: 78bbbdc7a52e54c72b337d38f8900b53
+  - enabled: 1
+    path: Assets/Scenes/Episode 3/E3G5.unity
+    guid: ffdd8e394ac214d5180dfe34af673a00
+  - enabled: 1
+    path: Assets/Scenes/Episode 3/E3G6.unity
+    guid: 1fb7ae99ca5bb4f518bd6728b2d1f6ad
+  - enabled: 1
+    path: Assets/Scenes/Episode 3/E3G6i.unity
+    guid: 0d4d489c277a64d58bad5acdf25179e6
+  - enabled: 1
+    path: Assets/Scenes/Episode 3/E3C3.unity
+    guid: f5fd49a9d667e4ca5a44e55b934d90b3
   m_configObjects: {}

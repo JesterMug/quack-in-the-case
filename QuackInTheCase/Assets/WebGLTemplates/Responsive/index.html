@@ -60,6 +60,8 @@
         productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
         productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
         showBanner: showBanner,
+        // Save files (progress.json) are written to IndexedDB automatically when they change.
+        autoSyncPersistentDataPath: true,
       };
 
       if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
@@ -74,9 +76,15 @@
           statusText.textContent = "Loading… " + Math.round(100 * progress) + "%";
         }).then(function (unityInstance) {
           loading.style.display = "none";
+          window.unityInstance = unityInstance;
           canvas.focus();
+          // Full screen keeps the game's 16:9 frame (black bars on other screen shapes),
+          // so every layout looks the same on any monitor.
           document.querySelector("#fullscreen").onclick = function () {
-            unityInstance.SetFullscreen(1);
+            var frame = document.querySelector("#frame");
+            if (frame.requestFullscreen) frame.requestFullscreen();
+            else if (frame.webkitRequestFullscreen) frame.webkitRequestFullscreen();
+            canvas.focus();
           };
         }).catch(function (message) {
           statusText.textContent = "The game could not start.";

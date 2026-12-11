@@ -1,0 +1,22 @@
+# Before the Bakery Rush: the morning rush.
+speaker dee "Dee Duckworth" chicken_duck #8CD17D
+speaker waddle "Mrs Waddle" waddle #DC78AA
+
+bg bg_bakery
+actor waddle waddle 4.2 -3.3 1 5 flip
+actor dee chicken_duck -2.6 -3.3 1 6
+letterbox on
+fade in 0.5
+amb crowd_loop
+say waddle "Rolls come out hot and fast, dear. Catch them before they hit the floor."
+say dee "What if I miss?"
+say waddle "Then the pigeons have a lovely day."
+sfx chime_up
+actor roll bread_roll 2.6 0.4 0.8 7
+jump roll -2.0 -1.6 0.5 1.6
+sfx plop
+remove roll
+say dee "Quack. I mean. Ready."
+amb stop
+fade out 0.4
+end

@@ -64,6 +64,8 @@ jobs:
           projectPath: QuackInTheCase
           targetPlatform: WebGL
           buildName: QuackInTheCase
+          # Unity 6.7 (6000.7.0f1) images are only published as game-ci image version 4.
+          containerRegistryImageVersion: '4'
 
       - name: Add .nojekyll
         if: steps.licence.outputs.licensed == 'true'

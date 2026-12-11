@@ -1,0 +1,29 @@
+# Before the Car Chase: lights on, foot down.
+speaker chicken "Detective Chicken" chicken_talk #FFFFFF
+speaker radio "Radio" "" #E8C547
+
+bg fc_sky
+actor far fc_far 0 0 1 -90
+actor mid fc_mid 0 0 1 -80
+actor near fc_near 0 0 1 -70
+actor road fc_ground 0 -4.16 1 -60
+letterbox on
+fade in 0.5
+amb siren
+sfx engine_rev
+actor van bun_van -14 -2.9 1 4
+move van 3.5 -2.9 0.9
+actor car police_car -17 -2.9 1 5
+sfx screech
+move car -4 -2.9 0.9
+say radio "All units. Van with BUN'S painted on it, heading downtown."
+say chicken "I'm right behind him."
+say radio "Speed?"
+say chicken "Twenty-five."
+say radio "In a twenty zone. The monster."
+sfx engine_rev
+move van 16 -2.9 0.8 nowait
+move car 16 -2.9 1.1
+amb stop
+fade out 0.4
+end

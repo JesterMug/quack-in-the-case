@@ -1,0 +1,20 @@
+# Before the Pencil Rubbing: a blank page that isn't blank.
+speaker chicken "Detective Chicken" chicken_talk #FFFFFF
+speaker chief "Chief Gander" chief_talk #8FB3FF
+
+bg bg_precinct
+actor chief chief 3.4 -2.9 1 5 flip
+actor chicken chicken_hatless -2 -2.9 1 6
+actor files folder 0.8 -1.6 0.8 8
+letterbox on
+fade in 0.5
+sfx plop
+say chief "You're dripping on my carpet."
+say chicken "I swam. Mostly. Look what I grabbed."
+say chief "A blank notepad. Brilliant."
+say chicken "Blank. But the boss presses very hard with his pen."
+actor pen pencil 1.4 -0.8 0.6 9
+sfx pop
+say chicken "Old trick. Nobody's ready for the old trick."
+fade out 0.4
+end

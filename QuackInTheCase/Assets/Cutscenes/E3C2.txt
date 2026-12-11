@@ -1,0 +1,43 @@
+# Episode 3: the pumps are fixed. Now the roof.
+speaker chicken "Detective Chicken" chicken_duck_blown #FFFFFF
+speaker mayor "Mayor Puddleby" mayor_angry #E8C547
+speaker cat "Mittens Malone" cat #C9C9C9
+speaker pigeon "Coo-Coo Carlo" pigeon #6BA4D9
+
+music "Space intruder "
+bg bg_rooftop_night
+letterbox on
+actor mayor mayor 5 -2.1 1 5 flip
+actor bag deeds_bag 6.2 -2.1 0.8 6
+fade in 1
+actor chicken chicken_duck_blown -11 -2.1 1 6
+walk chicken -3.5 -2.1 1.2
+say chicken "Pumps are fixed. Trucks are parked. It's over, Mayor."
+say mayor "Over? I have the deeds. No deeds, no proof!"
+say mayor "And who'd believe a chicken in a duck costume?"
+say chicken "Fair point. But I'd believe a tape recorder."
+say mayor "A what?"
+lightning
+sfx whoosh
+[cat] actor suspect cat -11 -2.1 0.7 5
+[pigeon] actor suspect pigeon -1 6 0.75 5
+[cat] walk suspect -6.4 -2.1 1.0
+[pigeon] move suspect -6.2 -2.1 1.0
+[cat] say cat "You promised me bail, Mayor. You sent me a parking ticket."
+[pigeon] say pigeon "You left me in that cell, Mayor. Pigeons never forget."
+[cat] say cat "So I took your dictaphone. You talk in your sleep. And in the bath."
+[pigeon] say pigeon "So I nicked your dictaphone. You record EVERYTHING. Even your evil laugh."
+actor tape cassette -6 -0.6 0.5 9
+move tape -3.5 -0.2 0.4
+sfx pop_high
+remove tape
+swap mayor mayor_angry
+shake 0.25 0.1
+say mayor "Give me that!"
+say chicken "Give me those deeds first."
+sfx buck_buck_bawk
+sfx dun_dun
+say mayor "Never!"
+walk mayor 1.2 -2.1 0.5
+fade out 0.5
+end

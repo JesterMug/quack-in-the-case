@@ -1,0 +1,71 @@
+# Ending: sunrise on a pond that still has water in it.
+speaker chicken "Detective Chicken" chicken_talk #FFFFFF
+speaker dee "Detective Chicken" chicken_duck_blown #FFFFFF
+speaker chief "Chief Gander" chief_talk #8FB3FF
+speaker mayor "Ex-Mayor Puddleby" mayor_cuffed #E8C547
+speaker waddle "Mrs Waddle" waddle #DC78AA
+speaker gary "Gary" goon2 #C49A6C
+speaker cat "Mittens Malone" cat #C9C9C9
+speaker pigeon "Coo-Coo Carlo" pigeon #6BA4D9
+speaker ducks "Every Duck at the Pond" teller #8CD17D
+
+music sunrise_on_the_pond
+bg bg_pond_sunrise
+letterbox on
+actor chief chief 5.2 -4.7 1 5 flip
+actor mayor mayor_cuffed 7.2 -4.7 1 5 flip
+actor dee chicken_duck_blown -1 -4.7 1 6
+actor waddle waddle -4 -4.7 1 5
+actor gary goon2 -6 -4.7 1 5
+actor k1 duckling -7.4 -4.7 1 6
+actor k2 duckling -8.4 -4.7 1 6
+[cat] actor suspect cat 2.6 -4.7 0.7 4 flip
+[pigeon] actor suspect pigeon 2.6 -4.7 0.75 4 flip
+cam 0 3 3 0
+fade in 2
+cam 0 -1 5.4 3.5
+cam 6.2 -2.6 3 1
+say chief "Puddleby. Burglary, forgery, and attempted pond-napping."
+say mayor "It was going to be a very nice tower."
+cam 0 -1 5.4 1
+actor bag deeds_bag 0.2 -4.7 0.8 7
+say dee "Every deed, back where it belongs."
+hop waddle 1
+hop k1 2
+hop k2 2
+sfx quack_baby_double
+say waddle "Our homes! Oh, you wonderful... duck."
+say dee "About that."
+flash
+sfx sparkle
+swap dee chicken
+remove bag
+hop dee 1
+say chicken "I'm not really a duck."
+wait 0.8
+cam -2.5 -2.4 3 0.6
+say waddle "Dear. We knew. Your quack was dreadful."
+cam 0 -1 5.4 0.6
+sfx quack_chorus
+hop gary 1
+hop k1 1
+hop k2 1
+say ducks "QUACK QUACK QUACK!"
+say gary "I quite liked it."
+sfx buck_buck
+say chicken "...Thanks, Gary."
+say chief "Detective. You're promoted. Sergeant Chicken."
+actor st stars -1 -2.7 0.6 9
+say chicken "Does it come with a new hat?"
+remove st
+say chief "No."
+[cat] say cat "So. My sentence?"
+[pigeon] say pigeon "Coo. So, my sentence?"
+say chief "Pond clean-up. Every morning. Starting with the Mayor's canapes."
+[cat] say cat "In the WATER?!"
+[pigeon] say pigeon "Could be worse. Could be the fountain."
+cam 0 3.5 3 4 nowait
+wait 2.5
+title "The End" "Thanks for playing A Quack in the Case!" 3
+fade out 1.5
+end

@@ -1,0 +1,49 @@
+# Before the Foot Chase: the van gives up, Bun doesn't.
+speaker chicken "Detective Chicken" chicken_talk #FFFFFF
+speaker bun "Bun" bun #FFB0EF
+
+bg fc_sky
+actor far fc_far 0 0 1 -90
+actor mid fc_mid 0 0 1 -80
+actor near fc_near 0 0 1 -70
+actor road fc_ground 0 -4.16 1 -60
+actor bin ob_bin 8.9 -2.9 1 5
+actor van bun_van -14 -2.9 1 4
+actor car police_car -18 -2.9 1 3
+letterbox on
+fade in 0.4
+amb siren
+sfx engine_rev
+move car -6.4 -2.9 1.0 nowait
+move van 5.8 -2.9 0.9
+actor wheel wheel 7.6 -2.6 0.8 6
+sfx screech
+jump wheel 12 -2.6 0.6 1.2
+sfx crash
+shake 0.35 0.15
+spin bin
+move van 5.8 -3.05 0.1
+remove wheel
+wait 0.4
+actor bun bun 2.4 -2.9 1 6
+sfx pop
+hop bun 1
+say bun "Plan B!"
+say chicken "What was plan A?"
+say bun "Also running!"
+swap bun bun_run1
+loop footsteps
+move bun 13 -2.9 0.7 nowait
+swap bun bun_run2
+wait 0.15
+swap bun bun_run1
+wait 0.4
+loop stop
+remove bun
+actor chicken chicken -5.2 -2.9 1 6
+jump chicken -2.6 -2.9 0.5 1.4
+sfx buck_buck_bucka
+say chicken "Nobody outruns a chicken. Probably."
+walk chicken 12 -2.9 0.9
+fade out 0.4
+end

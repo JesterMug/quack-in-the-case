@@ -1,0 +1,89 @@
+# Episode 2: files in hand, cap slipping, and then the whole Flock.
+speaker dee "Dee Duckworth" chicken_duck_blown #8CD17D
+speaker swanson "Big Swanson" swanson #FFFFFF
+speaker gary "Gary" goon2 #C49A6C
+speaker goon "Goon" goon #A0A0A0
+
+music "Can't espace with us "
+bg bg_corridor
+letterbox on
+actor sw swanson 7.4 -2.9 1.2 4 flip
+actor dee chicken_duck 2.0 -2.9 1.15 6
+actor files folder 2.7 -1.6 0.8 7
+fade in 0.6
+sfx thud
+say dee "Boss's office. Files. Nobody saw. Smooth as butter."
+sfx footsteps
+walk sw 4.6 -2.9 0.6
+say swanson "Little late for a bread run, isn't it?"
+sfx squeak
+say dee "Quack. Just... tidying."
+say swanson "Tidying what?"
+say dee "The... files. Ducks love a tidy file."
+cam 2.4 -1.4 2.4 0.6
+say swanson "Your hat's slipping."
+say dee "It's a cap."
+sfx rip
+swap dee chicken_duck_blown
+say swanson "There's a COMB under it."
+say dee "That's... a very small duck crest."
+cam 0 0 5.4 0.3
+sfx dun_dun
+loop "alarm 1"
+pulse bg #FF9090 0.25
+shake 0.3 0.1
+actor g2 goon2 -10 -2.9 1 5
+actor g1 goon -12 -2.9 1 5
+walk g2 -6.5 -2.9 0.6 nowait
+walk g1 -8.4 -2.9 0.6
+say gary "CHICKEN! There's a chicken in the Flock!"
+say goon "I KNEW ducks didn't have ears!"
+sfx bawk
+say dee "Ducks have ears! They're just... inside!"
+sfx whoosh
+jump dee 0 -2.9 0.4 1.6
+swap sw swanson
+sfx bonk
+shake 0.2 0.12
+say swanson "OOF."
+loop footsteps
+walk dee -11 -2.9 0.7 nowait
+move files -10.3 -1.6 0.7
+loop stop
+fade out 0.3
+
+bg bg_hideout
+pulse bg #FF9090 0.25
+remove sw
+remove g1
+remove g2
+actor dee chicken_duck_blown 11 -2.9 1 6
+actor files folder 11.7 -1.6 0.8 7
+face dee left
+fade in 0.3
+loop footsteps
+walk dee -2 -2.9 0.6 nowait
+move files -1.3 -1.6 0.6
+loop stop
+actor g1 goon -11 -2.9 1 5
+actor g2 goon2 11 -2.9 1 5 flip
+walk g1 -6 -2.9 0.4 nowait
+walk g2 6 -2.9 0.4
+say goon "Nowhere to go, Dee!"
+say dee "Name's not Dee. It's Detective."
+sfx thud
+say gary "Wait, Detective what?"
+say dee "Chicken."
+say gary "...Detective CHICKEN?"
+sfx buck_buck_bucka
+jump dee 0 1.6 0.5 2.4
+remove dee
+remove files
+sfx glass
+shake 0.25 0.12
+say goon "She went out the skylight!"
+say gary "He. Probably. I dunno anymore."
+loop stop
+pulse stop
+fade out 0.6
+end

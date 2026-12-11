@@ -1,0 +1,28 @@
+# Before the Tyre Shootout: Bun starts throwing the furniture.
+speaker chicken "Detective Chicken" chicken_talk #FFFFFF
+speaker bun "Bun" bun #FFB0EF
+
+bg fc_sky
+actor far fc_far 0 0 1 -90
+actor mid fc_mid 0 0 1 -80
+actor near fc_near 0 0 1 -70
+actor road fc_ground 0 -4.16 1 -60
+actor van bun_van 3.2 -2.9 1 4
+actor car police_car -4.6 -2.9 1 5
+letterbox on
+cam 0 -1.2 4.2 0
+fade in 0.4
+amb siren
+say bun "You'll never take me alive, copper!"
+say chicken "Bun, I'm touching your bumper."
+say bun "...You'll never take me EASILY!"
+actor crate locked_crate 3.6 -0.8 0.6 6
+sfx whoosh
+jump crate -3.2 -2.6 0.6 1.6
+sfx crash
+shake 0.3 0.15
+remove crate
+say chicken "Right. That's the tyres, then."
+sfx buck_buck
+fade out 0.4
+end

@@ -23,3 +23,9 @@ html, body { margin: 0; height: 100%; background: #101014; color: #f4f1ea; font-
 #warning { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); width: min(92vw, 640px); z-index: 10; }
 #warning .banner { margin-bottom: 8px; padding: 10px 14px; border-radius: 8px; background: #3a3320; color: #ffe9a8; font-size: 14px; text-align: center; }
 #warning .banner.error { background: #5a1f1f; color: #ffd6d6; }
+
+/* Full screen: centre a 16:9 game in black bars, whatever the monitor's shape. */
+#frame:fullscreen { width: 100vw; height: 100vh; max-width: none; aspect-ratio: auto; border-radius: 0; display: flex; align-items: center; justify-content: center; }
+#frame:fullscreen #unity-canvas { width: min(100vw, calc(100vh * 16 / 9)); height: auto; aspect-ratio: 16 / 9; }
+#frame:-webkit-full-screen { width: 100vw; height: 100vh; border-radius: 0; display: flex; align-items: center; justify-content: center; }
+#frame:-webkit-full-screen #unity-canvas { width: min(100vw, calc(100vh * 16 / 9)); height: auto; aspect-ratio: 16 / 9; }

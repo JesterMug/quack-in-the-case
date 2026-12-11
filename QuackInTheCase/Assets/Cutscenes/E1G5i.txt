@@ -1,0 +1,22 @@
+# Before the Crime Scene: Bun says he only drove.
+speaker chicken "Detective Chicken" chicken_talk #FFFFFF
+speaker chief "Chief Gander" chief_talk #8FB3FF
+speaker bun "Bun" bun #FFB0EF
+
+bg bg_vault
+actor chief chief 4.4 -3.4 1 5 flip
+actor bun bun_cuffed 6.4 -3.4 1 5
+actor chicken chicken -2.2 -3.4 1 6
+letterbox on
+fade in 0.6
+say bun "I'm just the driver! And the getaway. And the snacks."
+say chief "So who opened the vault?"
+say bun "I'm not a grass. I'm a rabbit. We eat grass."
+say chicken "Then the vault can talk for you."
+actor mag magnifier -1.0 -1.2 0.9 9
+sfx snap
+flash
+say chicken "Everybody touch nothing. Especially you, Bun."
+sfx buck_buck
+fade out 0.5
+end
