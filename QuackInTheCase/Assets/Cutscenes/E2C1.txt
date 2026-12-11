@@ -48,6 +48,8 @@ actor kid1 duckling 7 -4.7 1 6 flip
 fade in 0.8
 walk chicken 2.6 -4.7 2.2
 hop waddle 1
+hop kid1 1
+sfx quack_baby
 say waddle "Ooh, a new face! Welcome to the pond, dear."
 say dee "Quack. Hello. Dee Duckworth. Regular duck."
 cam 4 -2.5 3.2 0.8

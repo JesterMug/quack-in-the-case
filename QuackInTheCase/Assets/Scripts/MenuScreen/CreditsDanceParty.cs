@@ -59,13 +59,14 @@ public class CreditsDanceParty : MonoBehaviour
         // credits for the real animal recordings used in the game
         TextMeshProUGUI sounds = new GameObject("Sound Credits", typeof(RectTransform)).AddComponent<TextMeshProUGUI>();
         sounds.rectTransform.SetParent(party, false);
-        sounds.rectTransform.sizeDelta = new Vector2(1600, 260);
+        sounds.rectTransform.sizeDelta = new Vector2(1600, 320);
         sounds.rectTransform.anchoredPosition = new Vector2(0, 560);
         if (font != null) sounds.font = font;
         sounds.text = "<size=60>Sound Recordings</size>\n" +
             "Mallard quacks: Jonathon Jongsma / xeno-canto XC62258 (CC BY-SA 3.0)\n" +
             "Ducks: DenisChardonnet / BigSoundBank (CC0)\n" +
             "Annoyed hen: Joseph Sardin / BigSoundBank (CC0)\n" +
+            "Hen cackle: alys / pdsounds.org (public domain)\n" +
             "Door knocker: Mx. Granger (CC0)";
         sounds.fontSize = 34;
         sounds.alignment = TextAlignmentOptions.Center;

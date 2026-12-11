@@ -33,7 +33,7 @@ say dee "Every deed, back where it belongs."
 hop waddle 1
 hop k1 2
 hop k2 2
-sfx quack_double
+sfx quack_baby_double
 say waddle "Our homes! Oh, you wonderful... duck."
 say dee "About that."
 flash

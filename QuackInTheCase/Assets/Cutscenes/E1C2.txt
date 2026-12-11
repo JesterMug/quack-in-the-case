@@ -15,6 +15,8 @@ actor t2 teller -6.2 -2.9 1 6
 actor kid duckling -5.4 -2.9 1 7
 fade in 1
 hop t1 1
+hop kid 1
+sfx quack_baby
 say teller "Thank you, Detective! It was SO dark in that crate."
 say teller "And it smelled of carrots."
 say teller "We heard them in the van. 'The Flock wants the deeds.' 'The big drain.'"

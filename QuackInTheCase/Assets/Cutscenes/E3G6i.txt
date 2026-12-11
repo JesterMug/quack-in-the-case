@@ -20,6 +20,7 @@ say waddle "All anyone can hear is fuzz, dear."
 say chicken "Then we need something louder than fuzz."
 hop k1 2
 hop k2 2
+sfx quack_baby_double
 say waddle "Two hundred ducks?"
 say chicken "Two hundred ducks."
 sfx quack_chorus
