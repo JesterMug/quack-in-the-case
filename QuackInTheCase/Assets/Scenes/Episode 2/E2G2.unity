@@ -876,6 +876,11 @@ MonoBehaviour:
   font: {fileID: 11400000, guid: 215a2c3f83f88ea4bbca10d52a312e3b, type: 2}
   uiCanvas: {fileID: 188686076}
   coverLabel: COVER
+  title: The Flock's Audition
+  goal: Quack as each note reaches your bill. Don't blow your cover!
+  spaceIcon: {fileID: 21300000, guid: 59bdd104fbe83442e874b903145be4d1, type: 3}
+  clickIcon: {fileID: 21300000, guid: 5df8c94cf538b45c2a05d46199b54ccb, type: 3}
+  bodyFont: {fileID: 11400000, guid: a22068343252ae047b2d9ad7b78eb2e4, type: 2}
   quackClip: {fileID: 8300000, guid: a81a29b96c81644748e54d9261bcd852, type: 3}
   altQuack: {fileID: 8300000, guid: 074e5072d321c40c88e11625b726675e, type: 3}
   missClip: {fileID: 8300000, guid: 25cf83080959a4014bd2905f33e36b1f, type: 3}
@@ -1155,7 +1160,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e6dcabe0ff2321641aee8d1b2fa9b1c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  delay: 3.5
+  delay: 0
   musicToPlay: 
   game: {fileID: 726090299}
   instructions: {fileID: 1219580682}

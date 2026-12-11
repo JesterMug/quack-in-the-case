@@ -121,6 +121,7 @@ public class EpisodeSelectMenu : MonoBehaviour
                 iconRect.anchoredPosition = new Vector2(-570, 0);
                 Image img = icon.GetComponent<Image>();
                 img.sprite = icons[i];
+                img.preserveAspect = true;
                 img.color = open ? Color.white : new Color(1, 1, 1, 0.15f);
                 img.raycastTarget = false;
             }
@@ -142,6 +143,7 @@ public class EpisodeSelectMenu : MonoBehaviour
                     starRect.anchoredPosition = new Vector2(470 + k * rowHeight * 0.65f, 0);
                     Image starImage = star.GetComponent<Image>();
                     starImage.sprite = k < stars ? starFull : starEmpty;
+                    starImage.preserveAspect = true;
                     starImage.raycastTarget = false;
                 }
             }
@@ -174,9 +176,18 @@ public class EpisodeSelectMenu : MonoBehaviour
         GameObject back = new GameObject("BackButton", typeof(RectTransform), typeof(Image), typeof(Button));
         RectTransform backRect = (RectTransform)back.transform;
         backRect.SetParent(panel, false);
-        backRect.sizeDelta = new Vector2(200, 75);
-        backRect.anchoredPosition = new Vector2(0, -440);
-        back.GetComponent<Image>().sprite = backButtonSprite;
+        backRect.sizeDelta = new Vector2(220, 75);
+        backRect.anchoredPosition = new Vector2(0, bakery ? -405 : -440);
+        // drawn to match the board: chalk on the bakery's blackboard, a maroon ticket on the gala programme
+        Image backImage = back.GetComponent<Image>();
+        backImage.sprite = whitePixel;
+        backImage.color = bakery ? new Color32(0x24, 0x3B, 0x31, 0xFF) : new Color32(0x6E, 0x22, 0x2A, 0xFF);
+        Outline edge = back.AddComponent<Outline>();
+        edge.effectColor = bakery ? new Color32(0xEC, 0xEC, 0xE0, 0xFF) : new Color32(0xB0, 0x86, 0x1C, 0xFF);
+        edge.effectDistance = new Vector2(4, -4);
+        Outline edge2 = back.AddComponent<Outline>();
+        edge2.effectColor = edge.effectColor;
+        edge2.effectDistance = new Vector2(-4, 4);
         back.GetComponent<Button>().onClick.AddListener(() =>
         {
             GameManager manager = GetComponent<GameManager>();
@@ -184,7 +195,7 @@ public class EpisodeSelectMenu : MonoBehaviour
             CloseEpisode();
             if (episodeScreen != null) episodeScreen.SetActive(true);
         });
-        Label(backRect, "Back", labelFont, 40, Color.white, Vector2.zero, new Vector2(200, 75), TextAlignmentOptions.Center);
+        Label(backRect, "Back", labelFont, 40, bakery ? new Color32(0xEC, 0xEC, 0xE0, 0xFF) : new Color32(0xF4, 0xEC, 0xD6, 0xFF), Vector2.zero, new Vector2(220, 75), TextAlignmentOptions.Center);
     }
 
     public void CloseEpisode()

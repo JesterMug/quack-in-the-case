@@ -33,7 +33,8 @@ public class CreditsAnimation : MonoBehaviour
         if (party == null || party.Party == null) return false;
         RectTransform credits = (RectTransform)transform;
         float partyY = credits.anchoredPosition.y + party.Party.anchoredPosition.y;
-        return partyY >= 0f;
+        // stop a little below centre, so the sound credits above the party stay fully on screen
+        return partyY >= -190f;
     }
 
     private IEnumerator Delay()

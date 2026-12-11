@@ -262,8 +262,16 @@ public static class StoryBuilder
         string folder = "Assets/Scenes/" + episodeFolder;
         if (!AssetDatabase.IsValidFolder(folder)) AssetDatabase.CreateFolder("Assets/Scenes", episodeFolder);
         string target = folder + "/" + sceneName + ".unity";
-        AssetDatabase.DeleteAsset(target);
-        AssetDatabase.CopyAsset(TemplatePath, target);
+        // Overwrite an existing scene in place so it keeps its GUID (and its .meta) from build to build.
+        if (File.Exists(target))
+        {
+            File.Copy(TemplatePath, target, true);
+            AssetDatabase.ImportAsset(target, ImportAssetOptions.ForceUpdate);
+        }
+        else
+        {
+            AssetDatabase.CopyAsset(TemplatePath, target);
+        }
         return EditorSceneManager.OpenScene(target, OpenSceneMode.Single);
     }
 
@@ -316,8 +324,21 @@ public static class StoryBuilder
         game.altQuack = Load<AudioClip>("Assets/Audio/Story/quack_double.wav");
         game.missClip = Load<AudioClip>("Assets/Audio/Story/quack_miss.wav");
         game.clucks = new[] { Load<AudioClip>("Assets/Audio/Story/bawk.wav"), Load<AudioClip>("Assets/Audio/Story/buck_buck.wav") };
+        game.title = "The Flock's Audition";
+        game.goal = "Quack as each note reaches your bill. Don't blow your cover!";
+        game.spaceIcon = StorySprite("key_space");
+        game.clickIcon = StorySprite("mouse_left");
+        game.bodyFont = Load<TMP_FontAsset>(BodyFontPath);
         EditorUtility.SetDirty(game);
         SetInstructions(scene, "THE FLOCK'S AUDITION!\nQUACK ON THE BEAT: SPACE OR CLICK");
+        // the game opens with its own illustrated card, so skip the old text-only screen
+        StartManager starter = Object.FindObjectsByType<StartManager>(FindObjectsInactive.Include).FirstOrDefault();
+        if (starter != null)
+        {
+            starter.delay = 0f;
+            starter.musicToPlay = "";
+            EditorUtility.SetDirty(starter);
+        }
         EditorSceneManager.SaveScene(scene);
     }
 
