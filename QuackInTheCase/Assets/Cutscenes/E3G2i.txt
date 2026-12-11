@@ -5,8 +5,8 @@ speaker goon "Goon" goon #A0A0A0
 
 bg bg_townhall_night
 actor t1 drain_truck -16 -4.6 0.8 4
-actor t2 drain_truck -22 -4.6 0.8 3
-actor t3 drain_truck -28 -4.6 0.8 2
+actor t2 drain_truck_red -22 -4.6 0.8 3
+actor t3 drain_truck_blue -28 -4.6 0.8 2
 actor dee chicken_duck_blown -2 -3.0 1 6
 actor waddle waddle 2 -3.0 1 5 flip
 letterbox on

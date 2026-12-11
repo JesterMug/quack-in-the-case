@@ -30,7 +30,7 @@ public class StoryArtImporter : AssetPostprocessor
         }
 
         // Characters and props stand on their feet: a script's y position is where they touch the ground.
-        bool centred = assetPath.Contains("/Props/pipe_") || assetPath.Contains("/Props/drain_") || assetPath.Contains("/Props/whirlpool") || assetPath.Contains("/Props/cork") || assetPath.Contains("/Props/bun_van_top");
+        bool centred = assetPath.Contains("/Props/pipe_") || (assetPath.Contains("/Props/drain_") && !assetPath.Contains("/Props/drain_truck")) || assetPath.Contains("/Props/whirlpool") || assetPath.Contains("/Props/cork") || assetPath.Contains("/Props/bun_van_top");
         bool standsOnGround = (assetPath.Contains("/Characters/") || assetPath.Contains("/Props/")) && !centred;
         TextureImporterSettings settings = new TextureImporterSettings();
         importer.ReadTextureSettings(settings);

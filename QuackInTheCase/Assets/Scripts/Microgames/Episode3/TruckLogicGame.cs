@@ -7,7 +7,8 @@ using UnityEngine;
 public class TruckLogicGame : StoryMinigame
 {
     private static readonly string[] Colours = { "YELLOW", "RED", "BLUE" };
-    private static readonly Color[] Tints = { Color.white, new Color(1f, 0.55f, 0.5f), new Color(0.55f, 0.7f, 1f) };
+    private static readonly string[] TruckSprites = { "drain_truck", "drain_truck_red", "drain_truck_blue" };
+    private static readonly Color[] LabelColours = { new Color32(0xE8, 0xC5, 0x47, 0xFF), new Color32(0xEA, 0x62, 0x62, 0xFF), new Color32(0x7F, 0xAE, 0xF0, 0xFF) };
     private static readonly string[] Routes = { "BRIDGE", "MARKET", "MILL" };
     private static readonly string[] Cargo = { "KEY", "SANDWICH", "TYRES" };
 
@@ -65,22 +66,29 @@ public class TruckLogicGame : StoryMinigame
         WorldText("WHAT THE GOONS LET SLIP", new Vector2(-5.2f, 2.75f), 3.4f, new Color32(0xB0, 0x30, 0x30, 0xFF), 1);
         for (int i = 0; i < puzzle.clues.Length; i++)
         {
-            TextMeshPro clue = WorldText(puzzle.clues[i], new Vector2(-5.2f, 1.95f - i * 0.9f), 2.8f, Ink, 1);
+            TextMeshPro clue = WorldText(puzzle.clues[i], new Vector2(-5.2f, 2.0f - i * 0.85f), 2.8f, Ink, 1);
             clue.font = bodyFont;
             clue.alignment = TextAlignmentOptions.Left;
             clue.rectTransform.sizeDelta = new Vector2(8.2f, 1f);
         }
+        TextMeshPro rule = WorldText("Each truck has ONE cargo and ONE route.", new Vector2(-5.2f, -1.02f), 2.6f, new Color32(0x2E, 0x6B, 0x4A, 0xFF), 1);
+        rule.font = bodyFont;
 
         // the logic grid: rows are trucks, columns are cargo then routes
         Vector2 origin = new Vector2(1.6f, 2.2f);
         for (int c = 0; c < 6; c++)
         {
-            WorldText(c < 3 ? Cargo[c] : Routes[c - 3], origin + new Vector2(1.2f + c * 1.15f, 0.6f), 2.0f, Cream, 3).rectTransform.sizeDelta = new Vector2(1.6f, 0.5f);
+            WorldText(c < 3 ? Cargo[c] : Routes[c - 3], origin + new Vector2(1.2f + c * 1.15f, 0.6f), 2.2f, Cream, 3).rectTransform.sizeDelta = new Vector2(1.6f, 0.5f);
             if (c == 0) WorldText("1. MARK YOUR NOTES (click squares)", origin + new Vector2(3.9f, 1.25f), 2.6f, Gold, 3);
         }
         for (int r = 0; r < 3; r++)
         {
-            Spawn("drain_truck", origin + new Vector2(0f, -0.9f - r * 1.05f), 0.11f, 3).color = Tints[r];
+            // row label: a dark plate with the truck and its colour, so each row is easy to match up
+            Vector2 rowLabel = origin + new Vector2(-0.3f, -0.45f - r * 1.05f);
+            Box(rowLabel, new Vector2(1.7f, 0.9f), Ink, 2);
+            Spawn(TruckSprites[r], rowLabel + new Vector2(0f, -0.4f), 0.11f, 3);
+            TextMeshPro name = WorldText(Colours[r], rowLabel + new Vector2(0f, 0.2f), 2.6f, LabelColours[r], 3);
+            name.rectTransform.sizeDelta = new Vector2(1.6f, 0.45f);
             for (int c = 0; c < 6; c++)
             {
                 SpriteRenderer cell = Box(origin + new Vector2(1.2f + c * 1.15f, -0.45f - r * 1.05f), new Vector2(1.0f, 0.9f), c < 3 ? new Color32(0xF4, 0xEC, 0xD6, 0xFF) : new Color32(0xE6, 0xDC, 0xC2, 0xFF), 2);
@@ -92,8 +100,7 @@ public class TruckLogicGame : StoryMinigame
         // the three trucks on the road below, and the route buttons
         for (int i = 0; i < 3; i++)
         {
-            trucks[i] = Spawn("drain_truck", new Vector2(1.6f + i * 3.0f, -4.85f), 0.38f, 5);
-            trucks[i].color = Tints[i];
+            trucks[i] = Spawn(TruckSprites[i], new Vector2(1.6f + i * 3.0f, -4.85f), 0.38f, 5);
             routeButtons[i] = Box(new Vector2(-7.6f + i * 2.9f, -3.05f), new Vector2(2.75f, 0.8f), new Color32(0x8C, 0x3A, 0x3A, 0xFF), 5);
             WorldText("BLOCK " + Routes[i], routeButtons[i].transform.position, 2.8f, Cream, 6);
             if (i == 0) WorldText("3. SET THE ROADBLOCK", new Vector2(-4.7f, -2.3f), 2.6f, Gold, 6);
