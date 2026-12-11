@@ -36,6 +36,9 @@ public abstract class StoryMinigame : MonoBehaviour
     private TMP_Text scoreText;
     private TMP_Text bigText;
     private TMP_Text subText;
+    private TMP_Text continuePrompt;
+    private int resultStars;
+    private string resultNote = "";
     private GameObject hintBox;
     private Vector3 cameraHome;
     private float shakeTime;
@@ -174,11 +177,12 @@ public abstract class StoryMinigame : MonoBehaviour
             PlayerPrefs.Save();
         }
         ArcadeMode.RecordWin();
-        string starText = new string('*', stars) + new string('-', 3 - stars);
         Big(message, Good, 99f);
-        Hint("Rating  " + starText + (stars > best && best > 0 ? "   New best!" : "") + (ArcadeMode.Streak > 1 ? "   Arcade streak " + ArcadeMode.Streak : ""));
+        // the rating shows as star icons under the message; the game's own closing line stays in the hint box
+        resultStars = stars;
+        resultNote = (stars > best && best > 0 ? "New best!   " : "") + (ArcadeMode.Streak > 1 ? "Arcade streak " + ArcadeMode.Streak : "");
         Sfx("chime_up");
-        StartCoroutine(After(1.6f, () => game.WinGame()));
+        StartCoroutine(AfterClick(0.9f, () => game.WinGame()));
     }
 
     // Grades a 0-1 performance into stars.
@@ -197,12 +201,37 @@ public abstract class StoryMinigame : MonoBehaviour
         ArcadeMode.RecordLoss();
         Sfx("wahwah");
         Shake(0.35f, 0.15f);
-        StartCoroutine(After(1.4f, () => game.LoseGame()));
+        StartCoroutine(AfterClick(0.9f, () => game.LoseGame()));
     }
 
-    private IEnumerator After(float seconds, System.Action action)
+    // Leaves the result on screen until the player clicks or presses a key, so it can be read.
+    private IEnumerator AfterClick(float minimumSeconds, System.Action action)
     {
-        yield return Wait(seconds);
+        yield return Wait(minimumSeconds);
+        GameObject promptPlate = continuePrompt.transform.parent.gameObject;
+        promptPlate.SetActive(true);
+        if (resultStars > 0)
+        {
+            RectTransform row = Rect(hud, "Rating", new Vector2(0.5f, 0.5f), new Vector2(0, -118), new Vector2(560, 80), new Color(Ink.r, Ink.g, Ink.b, 0.85f));
+            for (int k = 0; k < 3; k++)
+            {
+                Icon(row, k < resultStars ? "star_full" : "star_empty", new Vector2(-180 + k * 70, 0), 56, new Vector2(0.5f, 0.5f));
+            }
+            TMP_Text note = Label(row, string.IsNullOrEmpty(resultNote) ? "Rating" : resultNote.Trim(), titleFont, 30, Gold, TextAlignmentOptions.Left);
+            note.rectTransform.pivot = new Vector2(0, 0.5f);
+            note.rectTransform.sizeDelta = new Vector2(300, 60);
+            note.rectTransform.anchoredPosition = new Vector2(-20, 0);
+        }
+        float shown = 0;
+        while (true)
+        {
+            shown += Time.unscaledDeltaTime;
+            continuePrompt.alpha = Mathf.PingPong(shown * 2f, 1f) > 0.4f ? 1f : 0.3f;
+            if (!Paused && (Input.anyKeyDown || Input.GetMouseButtonDown(0))) break;
+            yield return null;
+        }
+        promptPlate.SetActive(false);
+        Sfx("tick");
         action();
     }
 
@@ -524,7 +553,7 @@ public abstract class StoryMinigame : MonoBehaviour
         scoreText.text = text;
     }
 
-    protected void Big(string text, Color colour, float seconds = 0.8f)
+    protected void Big(string text, Color colour, float seconds = 1.2f)
     {
         bigText.text = text;
         bigText.color = colour;
@@ -605,6 +634,12 @@ public abstract class StoryMinigame : MonoBehaviour
         hintBox = hintPlate.gameObject;
         subText.outlineWidth = 0.25f;
         subText.outlineColor = Ink;
+
+        // "Click to continue" under the result message once a round is over
+        RectTransform promptPlate = Rect(hud, "Continue", new Vector2(0.5f, 0.5f), new Vector2(0, -200), new Vector2(900, 70), Ink);
+        continuePrompt = Label(promptPlate, "Click or press any key to continue", titleFont, 34, Gold, TextAlignmentOptions.Center);
+        Fill(continuePrompt.rectTransform);
+        promptPlate.gameObject.SetActive(false);
     }
 
     protected RectTransform Rect(Transform parent, string name, Vector2 anchor, Vector2 position, Vector2 size, Color colour)
@@ -634,6 +669,10 @@ public abstract class StoryMinigame : MonoBehaviour
         label.alignment = align;
         label.raycastTarget = false;
         label.textWrappingMode = TextWrappingModes.NoWrap;
+        // Shrink, never spill: text that is too long for its box scales down to fit.
+        label.enableAutoSizing = true;
+        label.fontSizeMax = size;
+        label.fontSizeMin = Mathf.Max(14f, size * 0.5f);
         return label;
     }
 

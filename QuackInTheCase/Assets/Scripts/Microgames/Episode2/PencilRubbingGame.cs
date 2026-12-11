@@ -9,7 +9,8 @@ public class PencilRubbingGame : StoryMinigame
     private const int Cols = 30;
     private const int RowsCount = 20;
     private const float CellSize = 0.36f;
-    private const float RipSpeed = 38f;
+    // World units per second. A calm rub is about 5-10; a frantic scribble is well over 20.
+    private const float RipSpeed = 17f;
 
     private readonly Vector2 padCentre = new Vector2(0, -0.7f);
     private SpriteRenderer[,] cells;
@@ -18,6 +19,9 @@ public class PencilRubbingGame : StoryMinigame
     private int revealedText;
     private int rips;
     private float ripHeat;
+    private float smoothSpeed;
+    private bool warned;
+    private float revealedAt = -1f;
     private Vector2 lastMouse;
     private SpriteRenderer pencil;
     private TextMeshPro message;
@@ -72,7 +76,10 @@ public class PencilRubbingGame : StoryMinigame
         }
 
         pencil = Spawn("pencil", Vector2.zero, 1.4f, 40);
-        heatBar = Box(new Vector2(0, 4.0f), new Vector2(0.01f, 0.3f), Bad, 41);
+        // a strain gauge beside the pad (clear of the hint box at the top of the screen)
+        Box(new Vector2(6.3f, -0.7f), new Vector2(0.6f, 6.3f), Ink, 40);
+        heatBar = Box(new Vector2(6.3f, -3.8f), new Vector2(0.4f, 0.01f), Bad, 41);
+        WorldText("STRAIN", new Vector2(6.3f, 2.85f), 2.2f, Cream, 41);
         Score("Revealed 0%   Rips 0/3");
     }
 
@@ -83,29 +90,48 @@ public class PencilRubbingGame : StoryMinigame
 
     protected override void Tick(float dt)
     {
+        // the note is up: give the player a moment to read it before the result banner covers it
+        if (revealedAt >= 0f)
+        {
+            if (elapsed - revealedAt > 1.8f) Win("Note revealed!", rips == 0 ? 3 : rips == 1 ? 2 : 1);
+            return;
+        }
+
         Vector2 m = MouseWorld;
         pencil.transform.position = m + new Vector2(0.15f, -0.15f);
         pencil.transform.rotation = Quaternion.Euler(0, 0, 35f + Mathf.Sin(elapsed * 40f) * (Input.GetMouseButton(0) ? 6f : 0f));
 
         float speed = dt > 0 ? (m - lastMouse).magnitude / dt : 0f;
         lastMouse = m;
+        // smooth it, so one jumpy frame doesn't count but a sustained fast scribble does
+        smoothSpeed = Mathf.Lerp(smoothSpeed, speed, 1f - Mathf.Exp(-dt * 10f));
         ripHeat = Mathf.Max(0, ripHeat - dt * 1.2f);
 
         if (Input.GetMouseButton(0))
         {
-            if (speed > RipSpeed)
+            if (smoothSpeed > RipSpeed)
             {
-                ripHeat += dt * 4f;
+                ripHeat += dt * 3.2f;
+                if (!warned && ripHeat > 0.45f)
+                {
+                    warned = true;
+                    Hint("Careful! The paper's straining. Slow down!");
+                    Sfx("boop_low", 1.2f, 0.5f);
+                }
                 if (ripHeat >= 1f)
                 {
                     Rip(m);
                     if (finished) return;
                 }
             }
-            Rub(m);
+            // rushing it skids: the pencil only leaves graphite at a steady pace
+            if (smoothSpeed < RipSpeed * 0.7f) Rub(m);
+            else if (Random.value < 0.08f) Sfx("tick", 2.2f, 0.1f);
         }
-        heatBar.transform.localScale = new Vector3(Mathf.Clamp01(ripHeat) * 6f, 0.3f, 1);
-        heatBar.transform.position = new Vector3(0, padCentre.y + RowsCount * CellSize / 2 + 0.75f, 0);
+        float gauge = Mathf.Clamp01(ripHeat) * 6.1f;
+        heatBar.transform.localScale = new Vector3(0.4f, Mathf.Max(0.01f, gauge), 1);
+        heatBar.transform.position = new Vector3(6.3f, -3.75f + gauge / 2f, 0);
+        pencil.color = ripHeat > 0.45f ? new Color(1f, 0.55f, 0.55f) : Color.white;
 
         float fraction = textCells > 0 ? revealedText / (float)textCells : 1f;
         Score("Revealed " + Mathf.RoundToInt(fraction * 100f) + "%   Rips " + rips + "/3");
@@ -117,13 +143,13 @@ public class PencilRubbingGame : StoryMinigame
                     if (covers[x, y] && cells[x, y] != null) { cells[x, y].sortingOrder = -6; cells[x, y].color = new Color(0.38f, 0.38f, 0.44f, 1f); }
             Sfx("buck_buck_bucka", 1f, 0.8f);
             Hint("\"Drain after the gala... P.\"  That loopy P again.");
-            Win("Note revealed!", rips == 0 ? 3 : rips == 1 ? 2 : 1);
+            revealedAt = elapsed;
         }
     }
 
     private void Rub(Vector2 at)
     {
-        const float radius = 0.55f;
+        const float radius = 0.5f;
         for (int x = 0; x < Cols; x++)
         {
             for (int y = 0; y < RowsCount; y++)
@@ -144,6 +170,7 @@ public class PencilRubbingGame : StoryMinigame
     private void Rip(Vector2 at)
     {
         ripHeat = 0;
+        warned = false;
         rips++;
         Shake(0.2f, 0.1f);
         Burst(at, new Color32(0xF4, 0xEC, 0xD6, 0xFF), 14, 4f, 0.16f);
@@ -160,6 +187,7 @@ public class PencilRubbingGame : StoryMinigame
 
     protected override void OnTimeUp()
     {
-        Lose("Out of time!");
+        if (revealedAt >= 0f) Win("Note revealed!", rips == 0 ? 3 : rips == 1 ? 2 : 1);
+        else Lose("Out of time!");
     }
 }

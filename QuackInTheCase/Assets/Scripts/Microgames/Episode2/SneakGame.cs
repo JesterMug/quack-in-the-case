@@ -33,7 +33,7 @@ public class SneakGame : StoryMinigame
         }
         dee = Spawn("dee_walk1", new Vector2(-8.4f, Floor), 1.15f, 10);
         swanson = Spawn("swanson", new Vector2(7.6f, Floor), 1.2f, 8);
-        bubble = Spawn("question", new Vector2(7.6f, Floor + 4.2f), 1f, 20);
+        bubble = Spawn("question", new Vector2(7.6f, Floor + 4.2f), 1f, 95);
         bubble.gameObject.SetActive(false);
         SetGuard(Guard.Away, 2.2f);
         Score("Wobbles 0/2");

@@ -418,6 +418,7 @@ public class CutscenePlayer : MonoBehaviour
     private IEnumerator Say(string speakerId, string text)
     {
         dialogueBox.SetActive(true);
+        FitDialogueToScreen();
         Speaker speaker = null;
         if (speakerId != null && !speakers.TryGetValue(speakerId, out speaker))
         {
@@ -778,7 +779,7 @@ public class CutscenePlayer : MonoBehaviour
         frame.sizeDelta = new Vector2(190, 190);
         frame.anchoredPosition = new Vector2(24, 0);
         portraitFrame = frame.gameObject;
-        RectTransform portraitBack = Panel("Portrait Back", frame, new Color32(0x6C, 0xA6, 0xD9, 0xFF), Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f));
+        RectTransform portraitBack = Panel("Portrait Back", frame, new Color32(0xC9, 0x87, 0x6F, 0xFF), Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f));
         portraitBack.offsetMin = new Vector2(6, 6);
         portraitBack.offsetMax = new Vector2(-6, -6);
         RectTransform portraitRect = Panel("Portrait", portraitBack, Color.white, Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f));
@@ -800,6 +801,11 @@ public class CutscenePlayer : MonoBehaviour
         lineText.rectTransform.offsetMax = new Vector2(-60, -78);
         lineText.textWrappingMode = TextWrappingModes.Normal;
         lineText.lineSpacing = 12;
+        // Long lines on narrow screens shrink rather than spill out of the box.
+        lineText.enableAutoSizing = true;
+        lineText.fontSizeMin = 22;
+        lineText.fontSizeMax = 40;
+        lineText.overflowMode = TextOverflowModes.Truncate;
 
         promptText = Text("Prompt", inner, titleFont, 34, cream, TextAlignmentOptions.BottomRight);
         promptText.text = ">>";
@@ -874,6 +880,15 @@ public class CutscenePlayer : MonoBehaviour
         image.sprite = whitePixel;
         image.color = colour;
         return rect;
+    }
+
+    // The box is 1560 wide on a 16:9 screen; on narrower windows it shrinks to fit with a margin.
+    private void FitDialogueToScreen()
+    {
+        RectTransform box = (RectTransform)dialogueBox.transform;
+        RectTransform canvasRect = (RectTransform)box.parent;
+        float width = Mathf.Min(1560f, canvasRect.rect.width - 60f);
+        box.sizeDelta = new Vector2(width, 250f);
     }
 
     private TMP_Text Text(string name, Transform parent, TMP_FontAsset font, float size, Color colour, TextAlignmentOptions align)

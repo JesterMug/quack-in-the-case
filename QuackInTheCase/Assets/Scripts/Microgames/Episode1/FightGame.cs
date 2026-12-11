@@ -11,6 +11,8 @@ public class FightGame : StoryMinigame
 
     private SpriteRenderer chicken;
     private SpriteRenderer foe;
+    private static readonly Color ShieldMine = new Color(0f, 1f, 0f, 0.31f);
+    private static readonly Color ShieldFoe = new Color(1f, 1f, 1f, 0.31f);
     private SpriteRenderer shield;
     private SpriteRenderer myShield;
     private SpriteRenderer warn;
@@ -43,13 +45,17 @@ public class FightGame : StoryMinigame
         foe = Spawn(opponentSprite, foeHome, 2.0f, 10);
         foe.flipX = true;
         foeHp = opponentHealth;
-        shield = Fit(Spawn("Shield", foeHome + new Vector3(-1.4f, 1.6f, 0), 1f, 12), 2.4f);
+        // the original fight's shields: a big see-through bubble around each fighter, gently pulsing
+        // (green for Detective Chicken, white for the suspect)
+        shield = Fit(Spawn("Shield", foeHome + new Vector3(0, 1.7f, 0), 1f, 12), 4.8f);
+        shield.color = ShieldFoe;
         shield.gameObject.SetActive(false);
-        myShield = Fit(Spawn("Shield", chickenHome + new Vector3(1.2f, 1.6f, 0), 1f, 12), 2.2f);
+        myShield = Fit(Spawn("Shield", chickenHome + new Vector3(0, 1.75f, 0), 1f, 12), 4.8f);
+        myShield.color = ShieldMine;
         myShield.gameObject.SetActive(false);
-        warn = Spawn("exclaim", foeHome + new Vector3(0, 3.8f, 0), 1.2f, 20);
+        warn = Spawn("exclaim", foeHome + new Vector3(0.3f, 3.4f, 0), 0.9f, 95);
         warn.gameObject.SetActive(false);
-        dizzy = Spawn("stars", foeHome + new Vector3(0, 3.6f, 0), 1.4f, 20);
+        dizzy = Spawn("stars", foeHome + new Vector3(0, 3.3f, 0), 1.4f, 95);
         dizzy.gameObject.SetActive(false);
 
         foeBar = HealthBar(new Vector2(3.2f, 2.2f), Bad);
@@ -79,6 +85,9 @@ public class FightGame : StoryMinigame
         if (blockDown) blockPressedAt = elapsed;
         blocking = Held(KeyCode.DownArrow, KeyCode.S) || Input.GetMouseButton(1);
         myShield.gameObject.SetActive(blocking);
+        float glow = Mathf.Lerp(0.31f, 0.08f, Mathf.PingPong(elapsed * 2f, 1f));
+        myShield.color = new Color(ShieldMine.r, ShieldMine.g, ShieldMine.b, glow);
+        shield.color = new Color(ShieldFoe.r, ShieldFoe.g, ShieldFoe.b, glow);
         chicken.transform.position = chickenHome + (blocking ? new Vector3(-0.2f, -0.1f, 0) : Vector3.zero);
 
         attackCooldown -= dt;

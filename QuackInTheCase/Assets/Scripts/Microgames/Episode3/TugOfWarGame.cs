@@ -25,7 +25,7 @@ public class TugOfWarGame : StoryMinigame
 
     private SpriteRenderer nextKey, spacePrompt;
 
-    protected override (string icon, string text)[] Controls => new[] { ("key_left", "then"), ("key_right", "...mash them in turn!"), ("key_space", "HOLD in a gust") };
+    protected override (string icon, string text)[] Controls => new[] { ("key_left", "Tap Left..."), ("key_right", "...then Right, in turn"), ("key_space", "HOLD in a gust") };
     protected override string Goal => "Haul the sack of deeds over to your side!";
 
     protected override void Setup()
@@ -35,10 +35,10 @@ public class TugOfWarGame : StoryMinigame
         chicken = Spawn("chicken_pull", new Vector2(-5f, -2.1f), 1.6f, 6);
         mayor = Spawn("mayor_pull", new Vector2(5f, -2.1f), 1.6f, 6);
         bag = Spawn("deeds_bag", new Vector2(0, -1.9f), 1.4f, 7);
-        Box(new Vector2(0, 3.4f), new Vector2(10.4f, 0.5f), Ink, 20);
-        Box(new Vector2(-4.2f, 3.4f), new Vector2(2f, 0.34f), Good, 21);
-        Box(new Vector2(4.2f, 3.4f), new Vector2(2f, 0.34f), Bad, 21);
-        marker = Box(new Vector2(0, 3.4f), new Vector2(0.24f, 0.7f), Cream, 22);
+        Box(new Vector2(0, -3.75f), new Vector2(10.4f, 0.5f), Ink, 20);
+        Box(new Vector2(-4.2f, -3.75f), new Vector2(2f, 0.34f), Good, 21);
+        Box(new Vector2(4.2f, -3.75f), new Vector2(2f, 0.34f), Bad, 21);
+        marker = Box(new Vector2(0, -3.75f), new Vector2(0.24f, 0.7f), Cream, 22);
         Score("Haul it in!");
         nextKey = Prompt("key_left", new Vector2(-5f, 1.2f), 0.9f);
         spacePrompt = Prompt("key_space", new Vector2(-4.6f, 2.2f), 0.8f);
@@ -112,7 +112,7 @@ public class TugOfWarGame : StoryMinigame
         mayor.transform.rotation = Quaternion.Euler(0, 0, -8f + Mathf.Sin(elapsed * 9f) * 2f);
         bag.transform.position = new Vector3(shift, -1.9f + Mathf.Abs(Mathf.Sin(elapsed * 14f)) * 0.08f, 0);
         rope.transform.position = new Vector3(shift, -1.4f, 0);
-        marker.transform.position = new Vector3(position * 5f, 3.4f, 0);
+        marker.transform.position = new Vector3(position * 5f, -3.75f, 0);
 
         if (position <= -1f)
         {

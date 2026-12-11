@@ -172,8 +172,11 @@ public class FootChaseGame : StoryMinigame
             Sfx("pop_high", 1.5f, 0.4f);
         }
 
-        Bounds me = chicken.bounds;
-        me.Expand(new Vector3(-0.3f, -0.2f, 0));
+        // The sheet's frames all share one size, so the sprite bounds never shrink when ducking.
+        // Use a body box instead: about 1.6 tall standing, 0.9 tall crouched (signs hang from 1.5 up).
+        float feet = chicken.transform.position.y - chickenLift;
+        float bodyHeight = crouching ? 0.9f : 1.6f;
+        Bounds me = new Bounds(new Vector3(chicken.transform.position.x, feet + 0.15f + bodyHeight / 2f, 0), new Vector3(1.0f, bodyHeight, 10f));
         for (int i = things.Count - 1; i >= 0; i--)
         {
             Thing t = things[i];

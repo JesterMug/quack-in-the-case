@@ -93,8 +93,10 @@ public class InterrogationGame : StoryMinigame
             cards.Add(card);
             // icon in a fixed slot on the left, label in its own box to the right
             Box(at + new Vector2(-1.45f, 0), new Vector2(0.95f, 0.9f), new Color32(0xE2, 0xD6, 0xB8, 0xFF), 11);
-            SpriteRenderer icon = Fit(Spawn(evidence[i].sprite, Vector2.zero, 1f, 12), 0.6f);
-            icon.transform.position = (Vector3)(at + new Vector2(-1.45f, 0)) - new Vector3(0, icon.bounds.extents.y, 0) + (icon.transform.position - icon.bounds.center);
+            SpriteRenderer icon = Fit(Spawn(evidence[i].sprite, Vector2.zero, 1f, 12), 0.62f);
+            // wide pictures shrink to the slot's width too, then the picture's centre goes on the slot's centre
+            if (icon.bounds.size.x > 0.8f) icon.transform.localScale *= 0.8f / icon.bounds.size.x;
+            icon.transform.position = (Vector3)(at + new Vector2(-1.45f, 0)) + (icon.transform.position - icon.bounds.center);
             TextMeshPro cardText = WorldText((i + 1) + ". " + evidence[i].name, at + new Vector2(0.45f, 0f), 2.6f, Ink, 12);
             cardText.alignment = TextAlignmentOptions.Left;
             cardText.rectTransform.sizeDelta = new Vector2(2.7f, 0.9f);

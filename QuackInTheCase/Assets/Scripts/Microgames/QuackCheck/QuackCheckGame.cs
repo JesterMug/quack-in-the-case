@@ -39,6 +39,13 @@ public class QuackCheckGame : MonoBehaviour
     public Canvas uiCanvas;
     public string coverLabel = "COVER";
 
+    [Header("How to play")]
+    public string title = "Quack Check";
+    public string goal = "Quack as each note reaches your bill. Don't blow your cover!";
+    public Sprite spaceIcon;
+    public Sprite clickIcon;
+    public TMP_FontAsset bodyFont;
+
     [Header("Sound")]
     public AudioClip quackClip;
     public AudioClip altQuack;
@@ -63,6 +70,7 @@ public class QuackCheckGame : MonoBehaviour
     private Image coverFill;
     private TMP_Text judgement;
     private TMP_Text counter;
+    private RectTransform hudRoot;
     private Vector3 hitPoint = new Vector3(-5.2f, -1.2f, 0);
     private float noteStartX = 10.5f;
 
@@ -85,6 +93,7 @@ public class QuackCheckGame : MonoBehaviour
         {
             AudioManager.Instance.StopMusic();
         }
+        yield return HowToPlay();
         // On the web, audio loads in the background: start the beat clock only once the song really plays.
         if (song.loadState != AudioDataLoadState.Loaded)
         {
@@ -188,6 +197,7 @@ public class QuackCheckGame : MonoBehaviour
         hud.transform.SetParent(parent, false);
         hud.transform.SetAsFirstSibling();
         RectTransform hudRect = (RectTransform)hud.transform;
+        hudRoot = hudRect;
         hudRect.anchorMin = Vector2.zero;
         hudRect.anchorMax = Vector2.one;
         hudRect.offsetMin = Vector2.zero;
@@ -206,6 +216,85 @@ public class QuackCheckGame : MonoBehaviour
         counter = Label(hudRect, "", 40, new Vector2(1, 1), new Vector2(-180, -60));
     }
 
+    // The same illustrated card the other minigames open with, then a strip of controls along the bottom.
+    private IEnumerator HowToPlay()
+    {
+        Color cream = new Color32(0xF6, 0xD6, 0xA0, 0xFF);
+        Color ink = new Color32(0x1E, 0x1B, 0x2E, 0xFF);
+        (Sprite icon, string text)[] controls = { (spaceIcon, "Quack as each note hits your bill"), (clickIcon, "Clicking quacks too") };
+
+        RectTransform strip = Box(hudRoot, new Color(ink.r, ink.g, ink.b, 0.85f), new Vector2(0.5f, 0), new Vector2(1100, 70), new Vector2(0, 50));
+        for (int i = 0; i < controls.Length; i++)
+        {
+            float x = -520 + i * 560;
+            Icon(strip, controls[i].icon, new Vector2(x + 110, 0), 46);
+            TMP_Text t = Label(strip, controls[i].text, 26, new Vector2(0.5f, 0.5f), new Vector2(x + 122, 0));
+            t.alignment = TextAlignmentOptions.Left;
+            t.rectTransform.pivot = new Vector2(0, 0.5f);
+            t.rectTransform.sizeDelta = new Vector2(380, 50);
+            t.color = cream;
+            t.enableAutoSizing = true;
+            t.fontSizeMin = 16;
+            t.fontSizeMax = 26;
+        }
+
+        RectTransform card = Box(hudRoot, cream, new Vector2(0.5f, 0.5f), new Vector2(1200, 510), new Vector2(0, -20));
+        RectTransform inner = Box(card, ink, new Vector2(0.5f, 0.5f), new Vector2(1184, 494), Vector2.zero);
+        TMP_Text heading = Label(inner, title, 64, new Vector2(0.5f, 0.5f), new Vector2(0, 187));
+        heading.color = cream;
+        heading.rectTransform.sizeDelta = new Vector2(1100, 80);
+        TMP_Text goalText = Label(inner, goal, 36, new Vector2(0.5f, 0.5f), new Vector2(0, 122), bodyFont);
+        goalText.rectTransform.sizeDelta = new Vector2(1100, 60);
+        goalText.enableAutoSizing = true;
+        goalText.fontSizeMin = 20;
+        goalText.fontSizeMax = 36;
+        for (int i = 0; i < controls.Length; i++)
+        {
+            float y = 37 - i * 110;
+            Icon(inner, controls[i].icon, new Vector2(-260, y), 90);
+            TMP_Text t = Label(inner, controls[i].text, 40, new Vector2(0.5f, 0.5f), new Vector2(-230, y), bodyFont);
+            t.alignment = TextAlignmentOptions.Left;
+            t.rectTransform.pivot = new Vector2(0, 0.5f);
+            t.rectTransform.sizeDelta = new Vector2(760, 90);
+            t.color = cream;
+            t.enableAutoSizing = true;
+            t.fontSizeMin = 24;
+            t.fontSizeMax = 40;
+        }
+        TMP_Text prompt = Label(inner, "Click or press any key to start", 34, new Vector2(0.5f, 0.5f), new Vector2(0, -207));
+        prompt.color = new Color32(0xE8, 0xC5, 0x47, 0xFF);
+        prompt.rectTransform.sizeDelta = new Vector2(1100, 50);
+
+        float shown = 0;
+        while (true)
+        {
+            shown += Time.unscaledDeltaTime;
+            prompt.alpha = Mathf.PingPong(shown * 2f, 1f) > 0.4f ? 1f : 0.3f;
+            bool paused = gameManager != null && gameManager.IsPaused();
+            if (shown > 0.35f && !paused && (Input.anyKeyDown || Input.GetMouseButtonDown(0))) break;
+            yield return null;
+        }
+        Destroy(card.gameObject);
+        // let the starting click finish so it doesn't count as a quack
+        yield return null;
+    }
+
+    private void Icon(Transform parent, Sprite sprite, Vector2 position, float height)
+    {
+        if (sprite == null) return;
+        GameObject go = new GameObject("Icon", typeof(RectTransform), typeof(Image));
+        go.transform.SetParent(parent, false);
+        RectTransform rect = (RectTransform)go.transform;
+        rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
+        rect.pivot = new Vector2(1f, 0.5f);
+        rect.sizeDelta = new Vector2(height * sprite.rect.width / sprite.rect.height, height);
+        rect.anchoredPosition = position;
+        Image image = go.GetComponent<Image>();
+        image.sprite = sprite;
+        image.preserveAspect = true;
+        image.raycastTarget = false;
+    }
+
     private RectTransform Box(Transform parent, Color colour, Vector2 anchor, Vector2 size, Vector2 position)
     {
         GameObject go = new GameObject("Box", typeof(RectTransform), typeof(Image));
@@ -221,14 +310,17 @@ public class QuackCheckGame : MonoBehaviour
         return rect;
     }
 
-    private TMP_Text Label(Transform parent, string text, float size, Vector2 anchor, Vector2 position)
+    private TMP_Text Label(Transform parent, string text, float size, Vector2 anchor, Vector2 position, TMP_FontAsset withFont = null)
     {
         GameObject go = new GameObject("Label", typeof(RectTransform));
         go.transform.SetParent(parent, false);
         TextMeshProUGUI label = go.AddComponent<TextMeshProUGUI>();
-        if (font != null)
+        // set the font before anything touches the material, so the outline uses the right atlas
+        TMP_FontAsset useFont = withFont != null ? withFont : font;
+        if (useFont != null)
         {
-            label.font = font;
+            label.font = useFont;
+            label.fontSharedMaterial = useFont.material;
         }
         label.text = text;
         label.fontSize = size;
@@ -407,7 +499,38 @@ public class QuackCheckGame : MonoBehaviour
 
     private IEnumerator EndAfter(float seconds, bool won)
     {
+        // record the result like the other minigames: best stars, and the arcade streak
+        if (won)
+        {
+            int stars = hits >= noteTimes.Count * 0.85f ? 3 : hits >= noteTimes.Count * 0.6f ? 2 : 1;
+            string key = "BestStars_" + UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+            if (stars > PlayerPrefs.GetInt(key, 0))
+            {
+                PlayerPrefs.SetInt(key, stars);
+                PlayerPrefs.Save();
+            }
+            ArcadeMode.RecordWin();
+        }
+        else
+        {
+            ArcadeMode.RecordLoss();
+        }
         yield return new WaitForSeconds(seconds);
+        // keep the result up until the player is ready
+        RectTransform plate = Box(hudRoot, new Color32(0x1E, 0x1B, 0x2E, 0xFF), new Vector2(0.5f, 0.5f), new Vector2(900, 70), new Vector2(0, 150));
+        TMP_Text prompt = Label(plate, "Click or press any key to continue", 34, new Vector2(0.5f, 0.5f), Vector2.zero);
+        prompt.rectTransform.sizeDelta = new Vector2(880, 70);
+        prompt.color = new Color32(0xE8, 0xC5, 0x47, 0xFF);
+        float shown = 0;
+        while (true)
+        {
+            shown += Time.unscaledDeltaTime;
+            prompt.alpha = Mathf.PingPong(shown * 2f, 1f) > 0.4f ? 1f : 0.3f;
+            bool paused = gameManager != null && gameManager.IsPaused();
+            if (!paused && (Input.anyKeyDown || Input.GetMouseButtonDown(0))) break;
+            yield return null;
+        }
+        Destroy(plate.gameObject);
         if (won)
         {
             gameManager.WinGame();
