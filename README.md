@@ -1,5 +1,5 @@
 # A Quack-in-the-Case
-<a href="https://jestermug.github.io/quack-in-the-case/"><img src="docs/buttons/play-in-browser.svg" alt="Play in browser" height="57"></a>&nbsp;
+<a href="https://leanpointer.itch.io/quack-in-the-case"><img src="docs/buttons/play-in-browser.svg" alt="Play in browser" height="57"></a>&nbsp;
 <a href="https://leanpointer.itch.io/quack-in-the-case"><img src="docs/buttons/itch-downloads.svg" alt="Download on itch.io" height="57"></a>
 
 ![Chicken Page](docs/images/chicken-page.png)
@@ -24,7 +24,7 @@
 ![TB Cassette Icon](docs/images/tb-cassette.png)
 
 ## Playing
-- **In the browser:** [jestermug.github.io/quack-in-the-case](https://jestermug.github.io/quack-in-the-case/). Best on a computer with a keyboard and mouse.
+- **In the browser:** play on [itch.io](https://leanpointer.itch.io/quack-in-the-case). Best on a computer with a keyboard and mouse.
 - **Windows and macOS:** download from [itch.io](https://leanpointer.itch.io/quack-in-the-case).
 - **From source:** open the `QuackInTheCase` folder in Unity 6.7 (6000.7.0f1) and start from `Assets/Scenes/MenuScreen.unity`. The story's cutscene and minigame scenes are generated from `Assets/Cutscenes` and the minigame scripts: after changing them, run **Quack > Build Story Scenes**.
 
