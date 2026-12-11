@@ -212,15 +212,25 @@ public abstract class StoryMinigame : MonoBehaviour
         promptPlate.SetActive(true);
         if (resultStars > 0)
         {
-            RectTransform row = Rect(hud, "Rating", new Vector2(0.5f, 0.5f), new Vector2(0, -118), new Vector2(560, 80), new Color(Ink.r, Ink.g, Ink.b, 0.85f));
+            // "RATING" on the left, then three stars spaced by their real width, all centred in one plate
+            const float starHeight = 54f, gap = 18f, labelWidth = 170f, padding = 28f;
+            Sprite star = S("star_full");
+            float starWidth = star != null ? starHeight * star.rect.width / star.rect.height : starHeight;
+            float rowWidth = padding + labelWidth + gap + 3 * starWidth + 2 * gap + padding;
+            RectTransform row = Rect(hud, "Rating", new Vector2(0.5f, 0.5f), new Vector2(0, -130), new Vector2(rowWidth, 84), new Color(Ink.r, Ink.g, Ink.b, 0.85f));
+            float x = -rowWidth / 2f + padding;
+            TMP_Text label = Label(row, "RATING", titleFont, 32, Gold, TextAlignmentOptions.Left);
+            label.rectTransform.pivot = new Vector2(0, 0.5f);
+            label.rectTransform.sizeDelta = new Vector2(labelWidth, 60);
+            label.rectTransform.anchoredPosition = new Vector2(x, 0);
+            x += labelWidth + gap;
             for (int k = 0; k < 3; k++)
             {
-                Icon(row, k < resultStars ? "star_full" : "star_empty", new Vector2(-180 + k * 70, 0), 56, new Vector2(0.5f, 0.5f));
+                Icon(row, k < resultStars ? "star_full" : "star_empty", new Vector2(x, 0), starHeight, new Vector2(0f, 0.5f));
+                x += starWidth + gap;
             }
-            TMP_Text note = Label(row, string.IsNullOrEmpty(resultNote) ? "Rating" : resultNote.Trim(), titleFont, 30, Gold, TextAlignmentOptions.Left);
-            note.rectTransform.pivot = new Vector2(0, 0.5f);
-            note.rectTransform.sizeDelta = new Vector2(300, 60);
-            note.rectTransform.anchoredPosition = new Vector2(-20, 0);
+            // "New best!" or the arcade streak rides along on the continue prompt
+            if (!string.IsNullOrEmpty(resultNote)) continuePrompt.text = resultNote.Trim() + "   Click or press any key to continue";
         }
         float shown = 0;
         while (true)
@@ -636,7 +646,7 @@ public abstract class StoryMinigame : MonoBehaviour
         subText.outlineColor = Ink;
 
         // "Click to continue" under the result message once a round is over
-        RectTransform promptPlate = Rect(hud, "Continue", new Vector2(0.5f, 0.5f), new Vector2(0, -200), new Vector2(900, 70), Ink);
+        RectTransform promptPlate = Rect(hud, "Continue", new Vector2(0.5f, 0.5f), new Vector2(0, -225), new Vector2(900, 70), Ink);
         continuePrompt = Label(promptPlate, "Click or press any key to continue", titleFont, 34, Gold, TextAlignmentOptions.Center);
         Fill(continuePrompt.rectTransform);
         promptPlate.gameObject.SetActive(false);
